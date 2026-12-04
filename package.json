@@ -1,0 +1,36 @@
+{
+  "name": "project-members-only",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --env-file=.env --watch index.js",
+    "dev-docker": "docker compose up -f docker-compose.dev.yaml --build -d",
+    "docker": "docker compose up -f docker-compose.yaml --build -d",
+    "pop": "node --env-file=.env ./db/populatedb.js",
+    "debug": "node --env-file=.env --inspect --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "method-override": "^3.0.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "prettier-plugin-ejs": "^1.0.3",
+    "prettier-plugin-sql": "^0.20.0"
+  }
+}

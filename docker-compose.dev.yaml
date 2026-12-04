@@ -1,0 +1,33 @@
+services:
+  membersonly:
+    container_name: membersonly
+    build: .
+    env_file:
+      - .env
+    init: true
+    restart: unless-stopped
+    ports:
+      - "51113:51113"
+    # networks:
+    #   - deploys_net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://membersonly:51113/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+    # Extra security:
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: 256m
+    cpus: 0.5
+
+# networks:
+#   deploys_net:
+#     external: true
