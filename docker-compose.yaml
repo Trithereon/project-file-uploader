@@ -1,17 +1,17 @@
 services:
-  membersonly:
-    container_name: membersonly
+  cloudvault:
+    container_name: cloudvault
     build: .
     env_file:
       - .env
     init: true
     restart: unless-stopped
     ports:
-      - "51113:51113"
+      - "51114:51114"
     networks:
       - deploys_net
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://membersonly:51113/"]
+      test: ["CMD", "wget", "-qO-", "http://cloudvault:51114/"]
       interval: 30s
       timeout: 5s
       retries: 3

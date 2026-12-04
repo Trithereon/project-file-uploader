@@ -4,73 +4,7 @@
   <body>
     <%- include("./partials/header", {title:title}) %>
 
-    <% if (locals.currentUser) {%>
-    <h2 class="welcome-back">
-      Welcome back, <%= currentUser.firstname %> <%= currentUser.lastname %>
-      (<%= currentUser.username %>)
-    </h2>
-    <% if (!locals.currentUser.admin_status) { %>
-    <a class="become-admin-btn" href="/become-admin"> Become an admin </a>
-    <% } else { %>
-    <span>Admin status: active</span>
-    <% } %>
-    <% if (!locals.currentUser.membership_status) { %>
-    <a class="join-the-club-btn" href="/join-the-club"> Join the club </a>
-    <% } else { %>
-    <span>Membership status: active</span>
-    <% } %>
-    <a href="/logout">Log out</a>
-    <% } else { %>
-    <button class="sign-up" data-id="signUp" data-action="toggleForm">
-      Sign up
-    </button>
-    <% if (locals.visibleForm === "signUp") { %>
-    <%- include("./partials/signUpForm", {data: data, visible: true, errors: errors}) %>
-    <% } else { %>
-    <%- include("./partials/signUpForm", {data: false, visible: false, errors: false}) %>
-    <% } %>
-    <button class="login" data-id="login" data-action="toggleForm">
-      Log in
-    </button>
-    <% if (locals.visibleForm === "login") { %>
-    <%- include("./partials/loginForm", {visible: true, errors: errors}) %>
-    <% } else { %>
-    <%- include("./partials/loginForm", {visible: false, errors: false}) %>
-    <% } %>
-    <%}%>
-    <div class="main-content">
-      <% if (locals.currentUser) { %>
-      <a href="/create-message">Create new message</a>
-      <% } %>
-      <% messages.forEach((message)=>{ %>
-      <div class="message-block">
-        <img
-          class="message-author-icon"
-          src="/assets/icons/user.svg"
-          alt="user icon"
-        />
-        <h2 class="message-title"><%= message.title %></h2>
-        <p class="message-text"><%= message.text %></p>
-        <% if (locals.currentUser && locals.currentUser.membership_status) { %>
-        <div class="message-author"><%= message.username %></div>
-        <small class="message-created-at">
-          <%= message.created_at.toString().slice(0,21) %>
-        </small>
-        <% } else { %>
-        <div class="message-author">anonymous</div>
-        <% } %>
-        <% if (locals.currentUser && locals.currentUser.admin_status) { %>
-        <form
-          method="POST"
-          class="visible delete"
-          action="/delete/message/<%= message.id %>?_method=DELETE"
-        >
-          <button class="delete-btn" type="submit">Delete message</button>
-        </form>
-        <% } %>
-      </div>
-      <% }) %>
-    </div>
+    <main></main>
 
     <%- include("./partials/footer") %>
   </body>

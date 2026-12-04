@@ -1,21 +1,6 @@
 const { param, body } = require("express-validator");
 const db = require("../db/queries");
 
-const validateJoinTheClub = [
-  body("secret")
-    .trim()
-    .notEmpty()
-    .withMessage("Secret is required.")
-    .isAlpha()
-    .withMessage("Only letters are needed. No spaces.")
-    .isLength({ max: 500 })
-    .withMessage("Hint: it is shorter than 500 characters.")
-    .custom((secret) => {
-      return secret === process.env.MEMBERSHIP_SECRET;
-    })
-    .withMessage("Incorrect, try again..."),
-];
-
 const validateSignUp = [
   body("firstname")
     .trim()
@@ -74,39 +59,6 @@ const validateSignUp = [
     .withMessage("Passwords must match."),
 ];
 
-const validateBecomeAdmin = [
-  body("secret")
-    .trim()
-    .notEmpty()
-    .withMessage("Secret is required.")
-    .isAlpha()
-    .withMessage("Only letters are needed. No spaces.")
-    .isLength({ max: 500 })
-    .withMessage("Hint: it is shorter than 500 characters.")
-    .custom((secret) => {
-      return secret === process.env.ADMIN_SECRET;
-    })
-    .withMessage("Incorrect, try again..."),
-];
-
-const validateMessage = [
-  body("title")
-    .trim()
-    .notEmpty()
-    .withMessage("Title is required.")
-    .isLength({ min: 1, max: 180 })
-    .withMessage("Title max characters: 180"),
-  body("text")
-    .trim()
-    .notEmpty()
-    .withMessage("Text is required.")
-    .isLength({ min: 1, max: 800 })
-    .withMessage("Text max characters: 800"),
-];
-
 module.exports = {
-  validateJoinTheClub,
   validateSignUp,
-  validateBecomeAdmin,
-  validateMessage,
 };

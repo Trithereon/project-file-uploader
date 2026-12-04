@@ -1,6 +1,6 @@
 {
-  "name": "Members Only",
-  "short_name": "MembersOnly",
+  "name": "CloudVault",
+  "short_name": "Vault",
   "icons": [
     {
       "src": "/assets/favicon/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#70c7ff",
+  "background_color": "#70c7ff",
   "display": "standalone"
 }

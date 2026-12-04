@@ -2,7 +2,6 @@ const express = require("express");
 const app = express();
 const path = require("node:path");
 const router = require("./routes/router");
-const methodOverride = require("method-override");
 const session = require("express-session");
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
@@ -24,7 +23,6 @@ app.use(
 app.use(passport.session());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use(methodOverride("_method")); // To make delete btn DELETE instead of POST
 
 const publicPath = path.join(__dirname, "public");
 app.use(express.static(publicPath));
