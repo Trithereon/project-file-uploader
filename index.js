@@ -5,7 +5,6 @@ const router = require("./routes/router");
 const session = require("express-session");
 const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
-const db = require("./db/queries");
 const bcrypt = require("bcryptjs");
 
 const PORT = process.env.PORT;

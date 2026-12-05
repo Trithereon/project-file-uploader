@@ -1,4 +1,3 @@
-const db = require("../db/queries");
 const bcrypt = require("bcryptjs");
 const { validationResult, matchedData } = require("express-validator");
 const { validateSignUp } = require("../validators/validators");
@@ -12,8 +11,7 @@ exports.indexGet = async (req, res, next) => {
   delete req.session.signUpForm;
 
   return res.render("index", {
-    title: "Members Only",
-    messages: await db.getMessages(),
+    title: "Cloud Vault",
     errors: signUpForm.errors || [],
     visibleForm: signUpForm.visibleForm || null,
     data: signUpForm.data || {},

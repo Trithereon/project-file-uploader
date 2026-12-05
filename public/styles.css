@@ -1,4 +1,12 @@
 @font-face {
+  font-family: "BlackChancery";
+  font-display: block;
+  src:
+    local("BlackChancery"),
+    url("./assets/fonts/BlackChancery.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Roboto";
   font-display: block;
   src:
@@ -9,6 +17,7 @@
 :root {
   font-family: "Roboto", system-ui, sans-serif;
   text-wrap: balance;
+  --bg-color: #70c7ff;
 }
 
 body {
@@ -17,6 +26,7 @@ body {
   align-items: center;
   min-height: 98vh;
   margin: 0;
+  background-color: var(--bg-color);
 }
 
 footer {
@@ -28,8 +38,12 @@ footer {
   display: flex;
   column-gap: 20px;
   align-items: center;
-  font-size: 1.3em;
-  font-family: Roboto, system-ui, serif;
+  font-size: 1.5em;
+  font-family: BlackChancery, Roboto, system-ui, serif;
+}
+
+h1 {
+  margin-bottom: 0.6em;
 }
 
 .logo {

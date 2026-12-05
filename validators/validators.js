@@ -1,5 +1,4 @@
 const { param, body } = require("express-validator");
-const db = require("../db/queries");
 
 const validateSignUp = [
   body("firstname")
