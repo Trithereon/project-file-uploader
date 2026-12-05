@@ -1,4 +1,4 @@
-const { param, body } = require("express-validator");
+import { param, body } from "express-validator";
 
 const validateSignUp = [
   body("firstname")
@@ -58,6 +58,4 @@ const validateSignUp = [
     .withMessage("Passwords must match."),
 ];
 
-module.exports = {
-  validateSignUp,
-};
+export { validateSignUp };

@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Session {
+  id      String  @id
+  sid     String  @unique
+  data    String
+  expiresAt   DateTime
+}
+
+model User { 
+  id    Int     @id @default(autoincrement()) 
+  email String  @unique
+  name  String?
+  files File[]
+} 
+
+model File { 
+  id        Int @id @default(autoincrement()) 
+  name      String
+  ext       String?
+  type      String
+  upload_date DateTime @default(now())
+  uploaded_by User  @relation(fields: [uploaderId], references: [id]) 
+  uploaderId  Int
+} 

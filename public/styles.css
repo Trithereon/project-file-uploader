@@ -29,38 +29,94 @@ body {
   background-color: var(--bg-color);
 }
 
+.upload-container {
+  display: flex;
+  flex-direction: column;
+}
+
 footer {
   margin-top: auto;
   padding: 40px 0 20px;
 }
 
-.title-heading {
+.logo-site-name {
   display: flex;
   column-gap: 20px;
   align-items: center;
   font-size: 1.5em;
   font-family: BlackChancery, Roboto, system-ui, serif;
 }
-
 h1 {
   margin-bottom: 0.6em;
 }
-
 .logo {
   width: 70px;
   height: 70px;
+  flex-shrink: 0;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.5em;
+  font-family: BlackChancery, Roboto, system-ui, serif;
 }
 
 button {
   width: fit-content;
-  margin: 10px;
+  margin: 10px auto;
 }
 
 a {
   margin: 20px;
   text-decoration-line: none;
+  padding: 6px;
 }
 a:visited {
   text-decoration-color: rgb(0, 0, 238);
   color: rgb(0, 0, 238);
+}
+a.homepage {
+  margin: auto auto;
+  align-self: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 0;
+  gap: 2px;
+}
+form input {
+  margin-bottom: 6px;
+}
+form#upload {
+  align-items: center;
+  gap: 12px;
+}
+input#file-upload::file-selector-button {
+  display: none;
+}
+label.upload {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  border: solid 2px transparent;
+}
+label.upload:hover {
+  border: dashed 2px darkcyan;
+  background-color: rgba(0, 139, 139, 0.15);
+  transition: all 200ms ease-in;
+}
+#file-upload {
+  opacity: 0;
+}
+#file-list {
+  min-width: 400px;
+  background-color: #2caeffb9;
+  padding: 4px;
+}
+#file-list th {
+  text-align: left;
+  padding-bottom: 8px;
 }

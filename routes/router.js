@@ -1,14 +1,19 @@
-const { Router } = require("express");
+import { Router } from "express";
+import controller from "../controllers/controller.js";
+
 const router = Router();
-const controller = require("../controllers/controller");
 
 // GET
 router.get("/", controller.indexGet);
 router.get("/logout", controller.logoutGet);
+router.get("/login", controller.loginGet);
+router.get("/signup", controller.signupGet);
+router.get("/upload", controller.uploadGet);
 
 // POST
-router.post("/sign-up", controller.signUpPost, controller.loginPost);
+router.post("/sign-up", controller.signupPost, controller.loginPost);
 router.post("/login", controller.loginPost);
+router.post("/upload", controller.uploadPost);
 
 // DELETE
 
@@ -17,4 +22,4 @@ router.all("{*splat}", (req, res) => {
   res.status(404).render("404");
 });
 
-module.exports = router;
+export default router;

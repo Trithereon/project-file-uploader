@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      body {
+        background: darkgreen;
+      }
+      a.retro {
+        /* Color */
+        --button-highlight: #ffffff;
+        --button-face: #dfdfdf;
+        --button-shadow: #808080;
+        --window-frame: #0a0a0a;
+
+        /* Spacing */
+        --element-spacing: 8px;
+        --grouped-button-spacing: 4px;
+        --grouped-element-spacing: 6px;
+        --radio-width: 12px;
+        --checkbox-width: 13px;
+        --radio-label-spacing: 6px;
+        --range-track-height: 4px;
+        --range-spacing: 10px;
+
+        /* Borders */
+        --border-width: 1px;
+        --border-raised-outer:
+          inset -2px -2px var(--window-frame),
+          inset 2px 2px var(--button-highlight);
+        --border-raised-inner:
+          inset -3px -3px var(--button-shadow), inset 3px 3px var(--button-face);
+        --border-sunken-outer:
+          inset -2px -2px var(--button-highlight),
+          inset 2px 2px var(--window-frame);
+        --border-sunken-inner:
+          inset -3px -3px var(--button-face), inset 3px 3px var(--button-shadow);
+        --default-button-border-raised-outer:
+          inset -2px -2px var(--window-frame), inset 1px 1px var(--window-frame);
+        --default-button-border-raised-inner:
+          inset 2px 2px var(--button-highlight),
+          inset -3px -3px var(--button-shadow), inset 3px 3px var(--button-face);
+        --default-button-border-sunken-outer:
+          inset 2px 2px var(--window-frame), inset -1px -1px var(--window-frame);
+        --default-button-border-sunken-inner:
+          inset -2px -2px var(--button-highlight),
+          inset 3px 3px var(--button-shadow), inset -3px -3px var(--button-face);
+
+        font-family: var(--body-font-font-family), Arial;
+        -webkit-font-smoothing: none;
+        box-sizing: border-box;
+        border: none;
+        color: transparent;
+        text-shadow: 0 0 #222222;
+        background: var(--button-face);
+        box-shadow: var(--border-raised-outer), var(--border-raised-inner);
+        border-radius: 0;
+        min-width: 75px;
+        min-height: 23px;
+        padding: 6px 12px;
+        cursor: pointer;
+        user-select: none;
+      }
+      a.retro:not(:disabled):active {
+        box-shadow: var(--border-sunken-outer), var(--border-sunken-inner);
+        text-shadow: 1px 1px #222222;
+      }
+      @media (not(hover)) {
+        a.retro:not(:disabled):hover {
+          box-shadow: var(--border-sunken-outer), var(--border-sunken-inner);
+        }
+      }
+      a.retro:focus {
+        outline: 1px dotted #000000;
+        outline-offset: -4px;
+      }
+      a.retro::-moz-focus-inner {
+        border: 0;
+      }
+      a.retro:disabled {
+        color: var(--button-shadow);
+        text-shadow: 1px 1px 0 var(--button-highlight);
+      }
+    </style>
+    <script>
+      // document.addEventListener("click", (e) => {
+      //   alert("OMG I CAME!");
+      // });
+    </script>
+    <a class="retro">Click here to cum!</a>
+  </body>
+</html>

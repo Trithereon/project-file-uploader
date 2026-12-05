@@ -1,24 +1,66 @@
-const bcrypt = require("bcryptjs");
-const { validationResult, matchedData } = require("express-validator");
-const { validateSignUp } = require("../validators/validators");
-const { ensureAuthenticated } = require("../validators/auth");
-const passport = require("passport");
+import bcrypt from "bcryptjs";
+import { validationResult, matchedData } from "express-validator";
+import { validateSignUp } from "../validators/validators.js";
+import { ensureAuthenticated } from "../validators/auth.js";
+import passport from "passport";
 
-exports.indexGet = async (req, res, next) => {
+const indexGet = async (req, res, next) => {
   // Uses req.session to save/access state
   const signUpForm = req.session.signUpForm || {};
   // Delete, to avoid stale data lingering
   delete req.session.signUpForm;
 
   return res.render("index", {
-    title: "Cloud Vault",
+    title: "",
     errors: signUpForm.errors || [],
-    visibleForm: signUpForm.visibleForm || null,
     data: signUpForm.data || {},
   });
 };
 
-exports.signUpPost = [
+// GET ===========
+
+const loginGet = async (req, res, next) => {
+  const login = req.session.login || {};
+  return res.render("login", {
+    title: "Log in",
+    errors: login.errors || [],
+    data: login.data || {},
+  });
+};
+
+const signupGet = async (req, res, next) => {
+  const signup = req.session.signup || {};
+  return res.render("signup", {
+    title: "Sign up",
+    errors: signup.errors || [],
+    data: signup.data || {},
+  });
+};
+
+const uploadGet = async (req, res, next) => {
+  const upload = req.session.upload || {};
+  return res.render("upload", {
+    title: "Upload",
+    errors: upload.errors || [],
+    data: upload.data || {},
+  });
+};
+
+const logoutGet = [
+  ensureAuthenticated,
+  (req, res, next) => {
+    req.logout((err) => {
+      if (err) {
+        return next(err);
+      }
+      res.redirect("/");
+    });
+  },
+];
+
+// POST =============
+
+const signupPost = [
   validateSignUp,
   async (req, res, next) => {
     const errors = validationResult(req);
@@ -53,20 +95,25 @@ exports.signUpPost = [
   },
 ];
 
-exports.loginPost = passport.authenticate("local", {
+const loginPost = passport.authenticate("local", {
   successRedirect: "/",
   failureRedirect: "/",
   failureMessage: true,
 });
 
-exports.logoutGet = [
-  ensureAuthenticated,
-  (req, res, next) => {
-    req.logout((err) => {
-      if (err) {
-        return next(err);
-      }
-      res.redirect("/");
-    });
-  },
-];
+const uploadPost = async (req, res, next) => {
+  return res.send("Upload successful");
+};
+
+// Exports ===========
+
+export default {
+  indexGet,
+  loginGet,
+  signupGet,
+  uploadGet,
+  logoutGet,
+  signupPost,
+  loginPost,
+  uploadPost,
+};

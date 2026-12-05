@@ -1,4 +1,4 @@
-exports.ensureAuthenticated = (req, res, next) => {
+const ensureAuthenticated = (req, res, next) => {
   if (req.isAuthenticated()) {
     return next();
   }
@@ -6,3 +6,5 @@ exports.ensureAuthenticated = (req, res, next) => {
   // valid credentials to access the requested resource.
   return res.sendStatus(401);
 };
+
+export { ensureAuthenticated };
