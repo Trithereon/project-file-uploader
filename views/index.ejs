@@ -8,12 +8,15 @@
       <div class="home-container">
         <!-- Check if logged in -->
         <% if (locals.currentUser) {%>
-        <h2 class="welcome">Welcome, <%= currentUser.username %>!</h2>
+        <p class="welcome">
+          Logged in as: <strong><%= currentUser.username %></strong>
+        </p>
+        <a href="/upload">Upload a file</a>
+        <a href="/logout">Log out</a>
         <% } else { %>
         <a href="/login">Log in</a>
         <a href="/signup">Sign up</a>
         <% } %>
-        <a href="/upload">Upload a file</a>
       </div>
     </main>
 
