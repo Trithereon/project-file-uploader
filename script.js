@@ -6,13 +6,6 @@ async function main() {
     data: {
       name: "Alice",
       email: "alice@prisma.io",
-      posts: {
-        create: {
-          title: "Hello World",
-          content: "This is my first post!",
-          published: true,
-        },
-      },
     },
     include: {
       posts: true,

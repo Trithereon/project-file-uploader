@@ -5,9 +5,16 @@
     <%- include("./partials/header", {title:title}) %>
 
     <main>
-      <a href="/login">Log in</a>
-      <a href="/signup">Sign up</a>
-      <a href="/upload">Upload a file</a>
+      <div class="home-container">
+        <!-- Check if logged in -->
+        <% if (locals.currentUser) {%>
+        <h2 class="welcome">Welcome, <%= currentUser.username %>!</h2>
+        <% } else { %>
+        <a href="/login">Log in</a>
+        <a href="/signup">Sign up</a>
+        <% } %>
+        <a href="/upload">Upload a file</a>
+      </div>
     </main>
 
     <%- include("./partials/footer") %>

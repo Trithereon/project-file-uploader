@@ -29,6 +29,12 @@ body {
   background-color: var(--bg-color);
 }
 
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .upload-container {
   display: flex;
   flex-direction: column;
@@ -70,6 +76,8 @@ a {
   margin: 20px;
   text-decoration-line: none;
   padding: 6px;
+  width: fit-content;
+  display: block;
 }
 a:visited {
   text-decoration-color: rgb(0, 0, 238);

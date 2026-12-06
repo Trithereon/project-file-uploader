@@ -8,22 +8,6 @@
       <form id="signUp" action="/sign-up" method="POST">
         <%- include("./partials/validationErrors") %>
 
-        <label for="firstname">First name: </label>
-        <input
-          type="text"
-          name="firstname"
-          id="firstname"
-          value="<%= locals.data ? locals.data.firstname : '' %>"
-          placeholder="e.g. John"
-        />
-        <label for="lastname">Last name: </label>
-        <input
-          type="text"
-          name="lastname"
-          id="lastname"
-          value="<%= locals.data ? locals.data.lastname : '' %>"
-          placeholder="e.g. Doe"
-        />
         <label for="username">Username: </label>
         <input
           type="text"

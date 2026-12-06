@@ -1,22 +1,7 @@
 import { param, body } from "express-validator";
+import db from "../db/queries.js";
 
 const validateSignUp = [
-  body("firstname")
-    .trim()
-    .notEmpty()
-    .withMessage("First name is required.")
-    .isAlpha("en-US", ["-", "'"])
-    .withMessage("First name only accepts letters and dashes.")
-    .isLength({ min: 1, max: 100 })
-    .withMessage("First name length must be between 1 and 100 characters."),
-  body("lastname")
-    .trim()
-    .notEmpty()
-    .withMessage("Last name is required.")
-    .isAlpha("en-US", ["-", "'"])
-    .withMessage("Last name only accepts letters and dashes.")
-    .isLength({ min: 1, max: 100 })
-    .withMessage("Last name length must be between 1 and 100 characters."),
   body("username")
     .trim()
     .notEmpty()

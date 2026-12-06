@@ -3,6 +3,7 @@ import express from "express";
 import session from "express-session";
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 import { prisma } from "./lib/prisma.js";
+import db from "./db/queries.js";
 import path from "node:path";
 import router from "./routes/router.js";
 import passport from "passport";
@@ -17,14 +18,17 @@ const HOST = process.env.HOST;
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
+const publicPath = path.join(__dirname, "public");
+app.use(express.static(publicPath));
 app.use(
   session({
+    name: "vault.sid",
     cookie: {
       maxAge: 7 * 24 * 60 * 60 * 1000, // ms
     },
     secret: process.env.SESSION_SECRET,
-    resave: true,
-    saveUninitialized: true,
+    resave: false,
+    saveUninitialized: false,
     store: new PrismaSessionStore(prisma, {
       checkPeriod: 2 * 60 * 1000, // ms
       dbRecordIdIsSessionId: true,
@@ -36,8 +40,6 @@ app.use(passport.session());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-const publicPath = path.join(__dirname, "public");
-app.use(express.static(publicPath));
 // This middleware makes currentUser available to the entire app.
 app.use((req, res, next) => {
   res.locals.currentUser = req.user;
@@ -45,10 +47,11 @@ app.use((req, res, next) => {
 });
 app.use("/", router);
 
+// Login strategy
 passport.use(
   new LocalStrategy(async (username, password, done) => {
     try {
-      const user = await db.getUserByUsername(username);
+      const user = await db.getUser(username);
 
       if (!user) {
         return done(null, false, { message: "Incorrect username" });

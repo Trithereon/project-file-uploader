@@ -3,21 +3,15 @@ import { validationResult, matchedData } from "express-validator";
 import { validateSignUp } from "../validators/validators.js";
 import { ensureAuthenticated } from "../validators/auth.js";
 import passport from "passport";
+import db from "../db/queries.js";
+
+// =========== GET ===========
 
 const indexGet = async (req, res, next) => {
-  // Uses req.session to save/access state
-  const signUpForm = req.session.signUpForm || {};
-  // Delete, to avoid stale data lingering
-  delete req.session.signUpForm;
-
   return res.render("index", {
     title: "",
-    errors: signUpForm.errors || [],
-    data: signUpForm.data || {},
   });
 };
-
-// GET ===========
 
 const loginGet = async (req, res, next) => {
   const login = req.session.login || {};
@@ -29,7 +23,11 @@ const loginGet = async (req, res, next) => {
 };
 
 const signupGet = async (req, res, next) => {
+  // Uses req.session to save/access state
   const signup = req.session.signup || {};
+  // Delete, to avoid stale data lingering
+  delete req.session.signup;
+
   return res.render("signup", {
     title: "Sign up",
     errors: signup.errors || [],
@@ -58,7 +56,7 @@ const logoutGet = [
   },
 ];
 
-// POST =============
+// ============= POST =============
 
 const signupPost = [
   validateSignUp,
@@ -67,23 +65,22 @@ const signupPost = [
     if (!errors.isEmpty()) {
       console.log("Invalid input body: ", req.method, req.originalUrl);
       // Strip password from req.body
-      const { firstname, lastname, username } = req.body;
+      const { username } = req.body;
       // Use req.session to save/access state
-      req.session.signUpForm = {
+      req.session.signup = {
         errors: errors.array(),
-        visibleForm: "signUp",
-        data: { firstname, lastname, username },
+        data: { username },
       };
-      return res.redirect("/");
+      return res.redirect("/signup");
     }
 
     // Hash password and assemble fully processed credentials.
-    const { firstname, lastname, username, password } = matchedData(req);
+    const { username, password } = matchedData(req);
     const hashedPassword = await bcrypt.hash(password, 10);
-    const credentials = { firstname, lastname, username, hashedPassword };
+    const credentials = { username, hashedPassword };
 
     // Add new user to database and return that user.
-    const user = await db.signUp(credentials);
+    const user = await db.createUser(credentials);
 
     // Automatically log in after sign up.
     req.login(user, (err) => {
@@ -97,7 +94,7 @@ const signupPost = [
 
 const loginPost = passport.authenticate("local", {
   successRedirect: "/",
-  failureRedirect: "/",
+  failureRedirect: "/login",
   failureMessage: true,
 });
 
@@ -105,7 +102,7 @@ const uploadPost = async (req, res, next) => {
   return res.send("Upload successful");
 };
 
-// Exports ===========
+// =========== Exports ===========
 
 export default {
   indexGet,
