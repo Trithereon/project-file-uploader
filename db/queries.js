@@ -2,20 +2,30 @@ import { prisma } from "../lib/prisma.js";
 
 // ========= CREATE =========
 
-async function createUser(credentials) {
-  const { username, hashedPassword } = credentials;
-  return await prisma.user.create({
-    data: { username: username, password: hashedPassword },
+async function createUser({ username, hashedPassword }) {
+  return prisma.user.create({
+    data: { username, password: hashedPassword },
+  });
+}
+async function createFiles({ items, userId }) {
+  return prisma.file.createMany({
+    data: items.map(({ file, storage_key }) => ({
+      name: file.originalname,
+      storage_key,
+      type: file.mimetype,
+      size: file.size,
+      uploaderId: userId,
+    })),
   });
 }
 
 // ========= READ =========
 
 async function getUser(username) {
-  return await prisma.user.findUnique({ where: { username: username } });
+  return prisma.user.findUnique({ where: { username } });
 }
 async function getUserById(id) {
-  return await prisma.user.findUnique({ where: { id: id } });
+  return prisma.user.findUnique({ where: { id } });
 }
 async function isUsernameTaken(username) {
   if (await getUser(username)) return true;
@@ -26,4 +36,10 @@ async function isUsernameTaken(username) {
 
 // ========= DELETE =========
 
-export default { createUser, getUser, getUserById, isUsernameTaken };
+export default {
+  createUser,
+  createFiles,
+  getUser,
+  getUserById,
+  isUsernameTaken,
+};

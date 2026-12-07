@@ -25,9 +25,9 @@ model File {
   id  Int @id @default(autoincrement()) 
   name  String
   type  String?
-  ext  String?
   size  Int
   upload_date  DateTime @default(now())
   uploaded_by  User @relation(fields: [uploaderId], references: [id]) 
   uploaderId  Int
+  storage_key  String @unique // in supabase bucket
 } 
