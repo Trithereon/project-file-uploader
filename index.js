@@ -9,6 +9,7 @@ import router from "./routes/router.js";
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import bcrypt from "bcryptjs";
+import fa from "./lib/icons.js";
 
 const app = express();
 const __dirname = import.meta.dirname;
@@ -39,6 +40,9 @@ app.use(
 app.use(passport.session());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+// Expose fontawesome icons to EJS e.g. <%- fa('github', { classes: ['icon'] }) %>
+app.locals.fa = fa;
 
 // This middleware makes currentUser available to the entire app.
 app.use((req, res, next) => {
