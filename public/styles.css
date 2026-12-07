@@ -104,25 +104,28 @@ a:visited {
   padding-bottom: 0.5rem;
 }
 .vault-table td {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
 }
 .vault-table .icon {
   width: 1.5rem;
   height: 1.5rem;
 }
+.vault-icon {
+}
 .vault-table .sort {
   width: 0.85rem;
   height: 0.85rem;
-}
-.vault-icon {
 }
 .vault-info {
   /* width 100% and max-width 0 allows a column to be narrower than its contents */
   width: 100%;
   max-width: 0;
-  padding: 0 0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
 }
 .vault-name,
-.vault-meta {
+.vault-date {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -136,11 +139,16 @@ a:visited {
   display: inline-grid;
   background: none;
   border: none;
+  border-radius: 50%;
   margin: 0;
   cursor: pointer;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
+  transition: background-color 200ms ease-in;
+}
+.vault-menu:hover {
+  background-color: #2caeffb9;
 }
 
 form {

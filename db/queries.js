@@ -31,6 +31,10 @@ async function isUsernameTaken(username) {
   if (await getUser(username)) return true;
   return false;
 }
+async function getUserFiles(userId) {
+  // returns a promise that resolves to an array of File objects
+  return prisma.file.findMany({ where: { uploaderId: userId } });
+}
 
 // ========= UPDATE =========
 
@@ -42,4 +46,5 @@ export default {
   getUser,
   getUserById,
   isUsernameTaken,
+  getUserFiles,
 };

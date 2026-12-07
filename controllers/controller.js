@@ -14,6 +14,7 @@ import { randomUUID } from "node:crypto";
 const indexGet = async (req, res, next) => {
   return res.render("index", {
     title: "",
+    vault: await db.getUserFiles(res.locals.currentUser.id),
   });
 };
 
