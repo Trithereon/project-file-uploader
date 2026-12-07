@@ -6,7 +6,7 @@ import passport from "passport";
 import db from "../db/queries.js";
 import multer from "multer";
 import path from "node:path";
-import { supabase } from "../lib/supabase.js";
+import supabase from "../lib/supabase.js";
 import { randomUUID } from "node:crypto";
 
 // =========== GET ===========
@@ -107,9 +107,8 @@ const upload = multer({
   limits: { fileSize: 50 * 1000 * 1000 }, // 50MB
 });
 
-const BUCKET = process.env.BUCKET;
-
 const uploadPost = [
+  // TODO: add file input validation
   upload.array("file-upload", 10), // file-upload is the input name, 10=maxcount of files to upload
   async (req, res, next) => {
     // Generate storage_key for each file, to avoid invalid characters in supabase
@@ -119,11 +118,11 @@ const uploadPost = [
     }));
 
     // Upload to supabase
+    // Files uploaded in parallel
     const results = await Promise.all(
+      // Wrapped in promise.all to save all results together
       items.map(({ file, storage_key }) =>
-        supabase.storage.from(BUCKET).upload(storage_key, file.buffer, {
-          contentType: file.mimetype,
-        }),
+        supabase.uploadFile(file, storage_key),
       ),
     );
 
@@ -134,19 +133,19 @@ const uploadPost = [
 
     // Errors returned by supabase trigger a roll-back of the uploads
     if (results.some((result) => result.error)) {
-      await supabase.storage.from(BUCKET).remove(storageKeys);
+      supabase.removeFiles(storageKeys);
       return res.status(502).send("Storage upload failed");
       // TODO: consider a cleaner return, like an alert or an error page with details
     }
 
-    // Store metadata in database
+    // Store file metadata in database
     const userId = req.user.id;
     try {
       await db.createFiles({ items, userId });
       return res.redirect("/");
       // TODO: show upload success message before redirecting
     } catch (err) {
-      await supabase.storage.from(BUCKET).remove(storageKeys);
+      supabase.removeFiles(storageKeys);
       throw err;
     }
   },
