@@ -1,0 +1,13 @@
+<div class="header-actions">
+  <!-- Check if logged in -->
+  <% if (locals.currentUser) {%>
+  <p class="welcome">
+    Logged in as: <strong><%= currentUser.username %></strong>
+  </p>
+  <a href="/folder">My vault</a>
+  <a href="/logout">Log out</a>
+  <% } else { %>
+  <a href="/login">Log in</a>
+  <a href="/signup">Sign up</a>
+  <% } %>
+</div>

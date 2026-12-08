@@ -9,13 +9,13 @@ router.get("/folder{/:id}", controller.folderGet);
 router.get("/logout", controller.logoutGet);
 router.get("/login", controller.loginGet);
 router.get("/signup", controller.signupGet);
-router.get("/upload", controller.uploadGet);
+router.get("/upload{/:id}", controller.uploadGet);
 
 // POST
 router.post("/sign-up", controller.signupPost, controller.loginPost);
 router.post("/login", controller.loginPost);
 router.post("/upload", controller.uploadPost);
-router.post("/new-folder{/:id}", controller.newFolderPost);
+router.post("/new-folder", controller.newFolderPost);
 
 // Fallback
 router.all("{*splat}", (req, res) => {

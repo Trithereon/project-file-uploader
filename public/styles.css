@@ -105,8 +105,15 @@ a:visited {
 }
 .new-folder {
   display: block;
-  font-size: 0.9rem;
   margin: 0 1rem 0 auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity ease-in 200ms;
+}
+.new-folder:hover {
+  opacity: 1;
 }
 .vault-table td {
   padding-top: 0.25rem;
@@ -137,6 +144,10 @@ a:visited {
   white-space: nowrap;
   padding-left: 0;
   padding-right: 0;
+}
+.up-one-level {
+  width: 100%;
+  font-size: 1.5rem;
 }
 .vault-action {
   width: 3rem;

@@ -23,6 +23,11 @@
             required
             multiple
           />
+          <input
+            type="hidden"
+            name="parentId"
+            value="<%= currentFolder ? currentFolder.id : '' %>"
+          />
           <table id="file-list" hidden>
             <thead>
               <tr>

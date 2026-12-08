@@ -63,10 +63,18 @@ const signupGet = async (req, res, next) => {
 
 const uploadGet = async (req, res, next) => {
   const upload = req.session.upload || {};
+  delete req.session.upload;
+  const userId = req.user.id;
+  const folderId = Number(req.params.id) || null;
+  const currentFolder = folderId
+    ? await db.getUserFolder({ userId, folderId })
+    : null;
+
   return res.render("upload", {
     title: "Upload",
     errors: upload.errors || [],
     data: upload.data || {},
+    currentFolder,
   });
 };
 
@@ -162,9 +170,11 @@ const uploadPost = [
 
     // Store file metadata in database
     const userId = req.user.id;
+    const folderId = Number(req.body.parentId) || null; // TODO: validate this param
+    const redirectUrl = folderId ? `/folder/${folderId}` : "/folder";
     try {
-      await db.createFiles({ items, userId });
-      return res.redirect("/");
+      await db.createFiles({ items, userId, folderId });
+      return res.redirect(redirectUrl);
       // TODO: show upload success message before redirecting
     } catch (err) {
       supabase.removeFiles(storageKeys);

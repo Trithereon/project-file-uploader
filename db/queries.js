@@ -7,7 +7,7 @@ async function createUser({ username, hashedPassword }) {
     data: { username, password: hashedPassword },
   });
 }
-async function createFiles({ items, userId }) {
+async function createFiles({ items, userId, folderId = null }) {
   return prisma.file.createMany({
     data: items.map(({ file, storageKey }) => ({
       name: file.originalname,
@@ -15,6 +15,7 @@ async function createFiles({ items, userId }) {
       type: file.mimetype,
       size: file.size,
       uploaderId: userId,
+      folderId,
     })),
   });
 }

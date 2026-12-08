@@ -5,6 +5,7 @@
     <%- include("./partials/header", {title:title}) %>
 
     <main>
+      <%- include("./partials/headerActions") %>
       <div class="vault-container">
         <table class="vault-table">
           <thead>
@@ -12,9 +13,10 @@
               <th colspan="2">
                 Name <%- fa('caretUp', { classes: ['icon', 'sort'] }) %>
               </th>
-              <th colspan="2">
+              <th><a href="/upload/<%= currentFolder?.id %>">Upload</a></th>
+              <th>
                 <button type="button" class="new-folder" id="newFolderBtn">
-                  New folder
+                  <%- fa('newFolder', { classes: ['icon', 'folder'] }) %>
                 </button>
               </th>
             </tr>
@@ -50,6 +52,23 @@
             </tr>
 
             <!-- ===== FOLDERS ===== -->
+            <% if (currentFolder) { %>
+            <tr>
+              <td class="vault-icon">
+                <%- fa('folder', { classes: ['icon', 'folder'] }) %>
+              </td>
+              <td class="vault-info" colspan="2">
+                <a
+                  href="/folder/<%= currentFolder?.parentId || '' %>"
+                  title="Up one level"
+                  class="vault-name up-one-level"
+                >
+                  ..
+                </a>
+              </td>
+              <td></td>
+            </tr>
+            <% } %>
             <% locals.vault?.folders.map((folder) => { %>
             <tr>
               <td class="vault-icon">
