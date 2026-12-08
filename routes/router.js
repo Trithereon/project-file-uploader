@@ -5,6 +5,7 @@ const router = Router();
 
 // GET
 router.get("/", controller.indexGet);
+router.get("/folder{/:id}", controller.folderGet);
 router.get("/logout", controller.logoutGet);
 router.get("/login", controller.loginGet);
 router.get("/signup", controller.signupGet);
@@ -14,9 +15,9 @@ router.get("/upload", controller.uploadGet);
 router.post("/sign-up", controller.signupPost, controller.loginPost);
 router.post("/login", controller.loginPost);
 router.post("/upload", controller.uploadPost);
+router.post("/new-folder{/:id}", controller.newFolderPost);
 
-// DELETE
-
+// Fallback
 router.all("{*splat}", (req, res) => {
   console.log("404 triggered by:", req.method, req.originalUrl);
   res.status(404).render("404");

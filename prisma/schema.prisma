@@ -19,15 +19,35 @@ model User {
   username  String @unique
   password  String 
   files  File[]
+  folders  Folder[]
 } 
+
+model Folder {
+  id  Int @id @default(autoincrement())
+  name  String
+  creationDate  DateTime @default(now())
+  // null parent folder means folder is top-level
+  parentId  Int?
+  parent  Folder? @relation("FolderTree", fields: [parentId], references: [id], onDelete: Cascade )
+  children  Folder[] @relation("FolderTree")
+  files  File[]
+  uploaderId  Int
+  uploadedBy  User @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+
+  @@unique([uploaderId, parentId, name]) // Combination must be unique
+}
 
 model File { 
   id  Int @id @default(autoincrement()) 
   name  String
   type  String?
   size  Int
-  upload_date  DateTime @default(now())
-  uploaded_by  User @relation(fields: [uploaderId], references: [id]) 
+  uploadDate  DateTime @default(now())
+  storageKey  String @unique // in supabase bucket
+ 
   uploaderId  Int
-  storage_key  String @unique // in supabase bucket
+  uploadedBy  User @relation(fields: [uploaderId], references: [id], onDelete: Cascade) 
+  
+  folderId  Int?
+  folder  Folder? @relation(fields:[folderId], references: [id], onDelete:Cascade)
 } 

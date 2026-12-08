@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("./partials/head", {title:title}) %>
+  <body>
+    <%- include("./partials/header", {title:title}) %>
+
+    <main>
+      <div class="vault-container">
+        <table class="vault-table">
+          <thead>
+            <tr>
+              <th colspan="2">
+                Name <%- fa('caretUp', { classes: ['icon', 'sort'] }) %>
+              </th>
+              <th colspan="2">
+                <button type="button" class="new-folder" id="newFolderBtn">
+                  New folder
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="4">
+                <%- include("./partials/validationErrors", {errors: errors})%>
+              </td>
+            </tr>
+            <tr id="newFolderRow" class="<%= hideNewFolder ? 'hidden' : '' %>">
+              <td class="vault-icon">
+                <%- fa('folder', { classes: ['icon', 'folder'] }) %>
+              </td>
+              <td class="vault-info" colspan="2">
+                <form class="vault-name" action="/new-folder" method="POST">
+                  <input
+                    type="text"
+                    placeholder="Enter folder name"
+                    id="folderName"
+                    name="name"
+                    autocomplete="one-time-code"
+                  />
+                  <!-- autocomplete="one-time-code" is a trick to prevent autocompletion -->
+                  <input
+                    type="hidden"
+                    name="parentId"
+                    value="<%= currentFolder ? currentFolder.id : '' %>"
+                  />
+                  <button type="submit">Create</button>
+                </form>
+              </td>
+            </tr>
+
+            <!-- ===== FOLDERS ===== -->
+            <% locals.vault?.folders.map((folder) => { %>
+            <tr>
+              <td class="vault-icon">
+                <%- fa('folder', { classes: ['icon', 'folder'] }) %>
+              </td>
+              <td class="vault-info" colspan="2">
+                <a
+                  href="/folder/<%= folder.id %>"
+                  title="<%= folder.name %>"
+                  class="vault-name"
+                >
+                  <%= folder.name %>
+                </a>
+              </td>
+              <td class="vault-action">
+                <button class="vault-menu">
+                  <%- fa('menu', { classes: ['icon'] }) %>
+                </button>
+              </td>
+            </tr>
+            <% }) %>
+
+            <!-- ===== FILES ===== -->
+            <% locals.vault?.files.map((file) => { %>
+            <tr>
+              <td class="vault-icon">
+                <%- fa('file', { classes: ['icon', 'file'] }) %>
+              </td>
+              <td class="vault-info" colspan="2">
+                <span title="<%= file.name %>" class="vault-name">
+                  <%= file.name %>
+                </span>
+                <small title="<%= file.uploadDate %>" class="vault-date">
+                  <%= file.uploadDate.toString().slice(0, -36) %>
+                </small>
+              </td>
+              <td class="vault-action">
+                <button class="vault-menu">
+                  <%- fa('menu', { classes: ['icon'] }) %>
+                </button>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <%- include("./partials/footer") %>
+  </body>
+</html>

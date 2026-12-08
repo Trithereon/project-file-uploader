@@ -43,4 +43,12 @@ const validateSignUp = [
     .withMessage("Passwords must match."),
 ];
 
-export { validateSignUp };
+const validateNewFolder = [
+  body("name")
+    .isString()
+    .withMessage("Folder name must be a string")
+    .isLength({ min: 1, max: 50 })
+    .withMessage("Folder name must be between 1 and 50 characters long"),
+];
+
+export { validateSignUp, validateNewFolder };

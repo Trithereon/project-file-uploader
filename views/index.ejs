@@ -13,70 +13,12 @@
             Logged in as: <strong><%= currentUser.username %></strong>
           </p>
           <a href="/upload">Upload</a>
+          <a href="/folder">My vault</a>
           <a href="/logout">Log out</a>
           <% } else { %>
           <a href="/login">Log in</a>
           <a href="/signup">Sign up</a>
           <% } %>
-        </div>
-        <div class="vault-container">
-          <table class="vault-table">
-            <thead>
-              <tr>
-                <th colspan="3">
-                  Name <%- fa('caretUp', { classes: ['icon', 'sort'] }) %>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- <tr>
-                <td class="vault-icon">
-                  <%- fa('folder', { classes: ['icon', 'folder'] }) %>
-                </td>
-                <td class="vault-info">
-                  <span class="vault-name">Folder name</span>
-                  <small class="vault-meta">Modified Sep 29, 2026</small>
-                </td>
-                <td class="vault-action">
-                  <button class="vault-menu">
-                    <%- fa('menu', { classes: ['icon'] }) %>
-                  </button>
-                </td>
-              </tr>
-              <tr>
-                <td class="vault-icon">
-                  <%- fa('file', { classes: ['icon', 'file'] }) %>
-                </td>
-                <td class="vault-info">
-                  <span class="vault-name">Filename.ext</span>
-                  <small class="vault-meta">Modified Sep 31, 2025</small>
-                </td>
-                <td class="vault-action">
-                  <button class="vault-menu">
-                    <%- fa('menu', { classes: ['icon'] }) %>
-                  </button>
-                </td>
-              </tr> -->
-              <% locals.vault.map((file) => { %>
-              <tr>
-                <td class="vault-icon">
-                  <%- fa('file', { classes: ['icon', 'file'] }) %>
-                </td>
-                <td class="vault-info">
-                  <span class="vault-name"><%= file.name %></span>
-                  <small class="vault-date"
-                    ><%= file.upload_date.toString().slice(0, -33) %></small
-                  >
-                </td>
-                <td class="vault-action">
-                  <button class="vault-menu">
-                    <%- fa('menu', { classes: ['icon'] }) %>
-                  </button>
-                </td>
-              </tr>
-              <% }) %>
-            </tbody>
-          </table>
         </div>
       </div>
     </main>

@@ -9,13 +9,22 @@ async function createUser({ username, hashedPassword }) {
 }
 async function createFiles({ items, userId }) {
   return prisma.file.createMany({
-    data: items.map(({ file, storage_key }) => ({
+    data: items.map(({ file, storageKey }) => ({
       name: file.originalname,
-      storage_key,
+      storageKey,
       type: file.mimetype,
       size: file.size,
       uploaderId: userId,
     })),
+  });
+}
+async function createFolder({ name, userId, parentId = null }) {
+  return prisma.folder.create({
+    data: {
+      name,
+      uploaderId: userId,
+      parentId,
+    },
   });
 }
 
@@ -35,6 +44,24 @@ async function getUserFiles(userId) {
   // returns a promise that resolves to an array of File objects
   return prisma.file.findMany({ where: { uploaderId: userId } });
 }
+async function getUserFolderContents({ userId, folderId }) {
+  // pulls Folders and Files in the current folder
+  // wrapping in a promise allows work in parallel
+  const [folders, files] = await Promise.all([
+    prisma.folder.findMany({
+      where: { uploaderId: userId, parentId: folderId },
+    }),
+    prisma.file.findMany({
+      where: { uploaderId: userId, folderId },
+    }),
+  ]);
+  return { folders, files };
+}
+async function getUserFolder({ folderId, userId }) {
+  return prisma.folder.findFirst({
+    where: { id: folderId, uploaderId: userId },
+  });
+}
 
 // ========= UPDATE =========
 
@@ -43,8 +70,11 @@ async function getUserFiles(userId) {
 export default {
   createUser,
   createFiles,
+  createFolder,
   getUser,
   getUserById,
   isUsernameTaken,
   getUserFiles,
+  getUserFolderContents,
+  getUserFolder,
 };

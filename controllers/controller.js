@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { validationResult, matchedData } from "express-validator";
-import { validateSignUp } from "../validators/validators.js";
+import { validateSignUp, validateNewFolder } from "../validators/validators.js";
 import { ensureAuthenticated } from "../validators/auth.js";
 import passport from "passport";
 import db from "../db/queries.js";
@@ -14,9 +14,30 @@ import { randomUUID } from "node:crypto";
 const indexGet = async (req, res, next) => {
   return res.render("index", {
     title: "",
-    vault: await db.getUserFiles(res.locals.currentUser.id),
   });
 };
+
+const folderGet = [
+  async (req, res, next) => {
+    const userId = req.user.id;
+    const folderId = Number(req.params.id) || null;
+    const currentFolder = folderId
+      ? await db.getUserFolder({ userId, folderId })
+      : null;
+
+    const { errors, newFolderName } = req.session.newFolder || {};
+    delete req.session.newFolder;
+
+    return res.render("folder", {
+      title: "",
+      vault: await db.getUserFolderContents({ userId, folderId }),
+      currentFolder,
+      hideNewFolder: !(errors && errors.length), // no errors, hide.
+      errors,
+      newFolderName,
+    });
+  },
+];
 
 const loginGet = async (req, res, next) => {
   const login = req.session.login || {};
@@ -112,25 +133,25 @@ const uploadPost = [
   // TODO: add file input validation
   upload.array("file-upload", 10), // file-upload is the input name, 10=maxcount of files to upload
   async (req, res, next) => {
-    // Generate storage_key for each file, to avoid invalid characters in supabase
+    // Generate storageKey for each file, to avoid invalid characters in supabase
     const items = req.files.map((file) => ({
       file: file,
-      storage_key: `${randomUUID()}${path.extname(file.originalname)}`,
+      storageKey: `${randomUUID()}${path.extname(file.originalname)}`,
     }));
 
     // Upload to supabase
     // Files uploaded in parallel
     const results = await Promise.all(
       // Wrapped in promise.all to save all results together
-      items.map(({ file, storage_key }) =>
-        supabase.uploadFile(file, storage_key),
+      items.map(({ file, storageKey }) =>
+        supabase.uploadFile(file, storageKey),
       ),
     );
 
     // List keys, filter out errors
     const storageKeys = items
       .filter((_, i) => !results[i].error)
-      .map((i) => i.storage_key);
+      .map((i) => i.storageKey);
 
     // Errors returned by supabase trigger a roll-back of the uploads
     if (results.some((result) => result.error)) {
@@ -152,10 +173,33 @@ const uploadPost = [
   },
 ];
 
+const newFolderPost = [
+  validateNewFolder,
+  async (req, res, next) => {
+    const userId = req.user.id;
+    const parentId = Number(req.body.parentId) || null;
+    const redirectUrl = parentId ? `/folder/${parentId}` : "/folder";
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      console.log("Invalid input body: ", req.method, req.originalUrl);
+      req.session.newFolder = {
+        errors: errors.array(),
+        newFolderName: req.body.name,
+      };
+      return res.redirect(redirectUrl);
+    }
+    const { name } = matchedData(req);
+    await db.createFolder({ name, userId, parentId });
+    // Redirect to current folder
+    return res.redirect(redirectUrl);
+  },
+];
+
 // =========== Exports ===========
 
 export default {
   indexGet,
+  folderGet,
   loginGet,
   signupGet,
   uploadGet,
@@ -163,4 +207,5 @@ export default {
   signupPost,
   loginPost,
   uploadPost,
+  newFolderPost,
 };

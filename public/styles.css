@@ -103,6 +103,11 @@ a:visited {
   text-align: left;
   padding-bottom: 0.5rem;
 }
+.new-folder {
+  display: block;
+  font-size: 0.9rem;
+  margin: 0 1rem 0 auto;
+}
 .vault-table td {
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
@@ -130,6 +135,8 @@ a:visited {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-left: 0;
+  padding-right: 0;
 }
 .vault-action {
   width: 3rem;
@@ -151,7 +158,9 @@ a:visited {
   background-color: #2caeffb9;
 }
 
-form {
+form#login,
+form#signup,
+form#upload {
   display: flex;
   flex-direction: column;
   padding: 40px 0;
@@ -190,4 +199,7 @@ label.upload:hover {
 #file-list th {
   text-align: left;
   padding-bottom: 8px;
+}
+.hidden {
+  display: none;
 }
