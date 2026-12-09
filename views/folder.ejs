@@ -7,20 +7,20 @@
     <main>
       <%- include("./partials/headerActions") %>
       <div class="vault-container">
+        <div class="vault-header">
+          <div class="sort-action">
+            Name <%- fa('caretUp', { classes: ['icon', 'sort'] })%>
+          </div>
+          <div class="vault-header-actions">
+            <a class="upload-btn" href="/upload/<%= currentFolder?.id %>">
+              <%- fa('upload', { classes: ['icon', 'folder'] }) %>
+            </a>
+            <button type="button" class="new-folder" id="newFolderBtn">
+              <%- fa('newFolder', { classes: ['icon', 'folder'] }) %>
+            </button>
+          </div>
+        </div>
         <table class="vault-table">
-          <thead>
-            <tr>
-              <th colspan="2">
-                Name <%- fa('caretUp', { classes: ['icon', 'sort'] }) %>
-              </th>
-              <th><a href="/upload/<%= currentFolder?.id %>">Upload</a></th>
-              <th>
-                <button type="button" class="new-folder" id="newFolderBtn">
-                  <%- fa('newFolder', { classes: ['icon', 'folder'] }) %>
-                </button>
-              </th>
-            </tr>
-          </thead>
           <tbody>
             <tr>
               <td colspan="4">

@@ -95,25 +95,56 @@ a:visited {
 .vault-container {
   padding: 40px 0;
 }
+.vault-container svg {
+  display: block;
+}
+.vault-header {
+  display: flex;
+  justify-content: space-between;
+}
+.sort-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon.sort {
+  width: 0.8rem;
+}
+.vault-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vault-header-actions .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
 .vault-table {
   width: 400px;
   border-collapse: collapse;
 }
-.vault-table th {
-  text-align: left;
-  padding-bottom: 0.5rem;
+a.upload-btn {
+  color: black;
+  padding: 0;
 }
-.new-folder {
+a.upload-btn,
+button.new-folder {
+  transition: transform 200ms;
+  transform: scale();
+}
+a.upload-btn:hover,
+button.new-folder:hover {
+  transform: scale(1.2);
+}
+button.new-folder {
   display: block;
-  margin: 0 1rem 0 auto;
+  margin: 0 0.3rem 0 0;
   background: none;
   border: none;
   cursor: pointer;
-  opacity: 0.5;
-  transition: opacity ease-in 200ms;
 }
-.new-folder:hover {
-  opacity: 1;
+.vault-table tr:hover {
+  background-color: #54beff;
 }
 .vault-table td {
   padding-top: 0.25rem;
@@ -121,13 +152,7 @@ a:visited {
 }
 .vault-table .icon {
   width: 1.5rem;
-  height: 1.5rem;
-}
-.vault-icon {
-}
-.vault-table .sort {
-  width: 0.85rem;
-  height: 0.85rem;
+  max-height: 1.5rem;
 }
 .vault-info {
   /* width 100% and max-width 0 allows a column to be narrower than its contents */
@@ -144,6 +169,7 @@ a:visited {
   white-space: nowrap;
   padding-left: 0;
   padding-right: 0;
+  width: 100%;
 }
 .up-one-level {
   width: 100%;

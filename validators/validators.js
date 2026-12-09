@@ -45,6 +45,7 @@ const validateSignUp = [
 
 const validateNewFolder = [
   body("name")
+    .trim()
     .isString()
     .withMessage("Folder name must be a string")
     .isLength({ min: 1, max: 50 })
