@@ -90,6 +90,18 @@ const logoutGet = [
   },
 ];
 
+const fileDownloadGet = [
+  // TODO: add validation. Users must only download their own files.
+  async (req, res, next) => {
+    const id = Number(req.params.id);
+    const userId = req.user.id;
+    const { storageKey, name } = await db.getFile({ id, userId });
+    // Nested destructured assignment. Didn't know you could do that!
+    const downloadLink = await supabase.getDownloadLink(storageKey, name);
+    res.redirect(downloadLink);
+  },
+];
+
 // ============= POST =============
 
 const signupPost = [
@@ -214,6 +226,7 @@ export default {
   signupGet,
   uploadGet,
   logoutGet,
+  fileDownloadGet,
   signupPost,
   loginPost,
   uploadPost,

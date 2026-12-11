@@ -1,7 +1,19 @@
 <% if (locals.errors?.length > 0) { %>
+<% if (locals.table) { %>
+<tr>
+  <td colspan="4">
+    <ul>
+      <% errors.forEach((error) => { %>
+      <li class="error"><%= error.msg %></li>
+      <% }); %>
+    </ul>
+  </td>
+</tr>
+<% } else { %>
 <ul>
   <% errors.forEach((error) => { %>
   <li class="error"><%= error.msg %></li>
   <% }); %>
 </ul>
+<% } %>
 <% } %>

@@ -63,6 +63,11 @@ async function getUserFolder({ folderId, userId }) {
     where: { id: folderId, uploaderId: userId },
   });
 }
+async function getFile({ id, userId }) {
+  return prisma.file.findFirst({
+    where: { id, uploaderId: userId },
+  });
+}
 
 // ========= UPDATE =========
 
@@ -78,4 +83,5 @@ export default {
   getUserFiles,
   getUserFolderContents,
   getUserFolder,
+  getFile,
 };

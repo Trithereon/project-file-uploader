@@ -20,13 +20,10 @@
             </button>
           </div>
         </div>
-        <table class="vault-table">
+        <table id="vault-table" class="vault-table">
           <tbody>
-            <tr>
-              <td colspan="4">
-                <%- include("./partials/validationErrors", {errors: errors})%>
-              </td>
-            </tr>
+            <%- include("./partials/validationErrors", {errors: errors, table: true})%>
+
             <tr id="newFolderRow" class="<%= hideNewFolder ? 'hidden' : '' %>">
               <td class="vault-icon">
                 <%- fa('folder', { classes: ['icon', 'folder'] }) %>
@@ -70,7 +67,7 @@
             </tr>
             <% } %>
             <% locals.vault?.folders.map((folder) => { %>
-            <tr>
+            <tr class="folder-row" data-id="<%= folder.id %>">
               <td class="vault-icon">
                 <%- fa('folder', { classes: ['icon', 'folder'] }) %>
               </td>
@@ -84,7 +81,7 @@
                 </a>
               </td>
               <td class="vault-action">
-                <button class="vault-menu">
+                <button class="vault-menu folder">
                   <%- fa('menu', { classes: ['icon'] }) %>
                 </button>
               </td>
@@ -93,7 +90,7 @@
 
             <!-- ===== FILES ===== -->
             <% locals.vault?.files.map((file) => { %>
-            <tr>
+            <tr class="file-row" data-id="<%= file.id %>">
               <td class="vault-icon">
                 <%- fa('file', { classes: ['icon', 'file'] }) %>
               </td>
@@ -106,7 +103,7 @@
                 </small>
               </td>
               <td class="vault-action">
-                <button class="vault-menu">
+                <button class="vault-menu file">
                   <%- fa('menu', { classes: ['icon'] }) %>
                 </button>
               </td>
@@ -118,5 +115,28 @@
     </main>
 
     <%- include("./partials/footer") %>
+    <div id="popover-menu" popover>
+      <ul>
+        <li>
+          <button class="popover-action" data-action="download">
+            Download
+          </button>
+        </li>
+        <li>
+          <button class="popover-action" data-action="rename">Rename</button>
+        </li>
+        <li>
+          <button class="popover-action" data-action="share">Share</button>
+        </li>
+        <li>
+          <button class="popover-action" data-action="details">Details</button>
+        </li>
+        <li>
+          <button class="popover-action delete" data-action="delete">
+            Delete
+          </button>
+        </li>
+      </ul>
+    </div>
   </body>
 </html>

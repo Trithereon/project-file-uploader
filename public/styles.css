@@ -17,16 +17,20 @@
 :root {
   font-family: "Roboto", system-ui, sans-serif;
   text-wrap: balance;
-  --bg-color: #70c7ff;
+  --color-lightblue: lightskyblue;
+  --color-purple: #8795fa;
+  --color-turquoise: #87faed;
+  --color-row-hover: #54beff;
+  --color-menu-btn-hover: var(--color-purple);
 }
 
 body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 98vh;
+  min-height: 95vh;
   margin: 0;
-  background-color: var(--bg-color);
+  background-color: var(--color-lightblue);
 }
 
 .home-container {
@@ -42,11 +46,16 @@ body {
 .upload-container {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 footer {
+  display: flex;
+  flex-direction: column;
+  place-items: center;
   margin-top: auto;
-  padding: 40px 0 20px;
+  padding: 20px 0 20px;
+  text-align: center;
 }
 
 .logo-site-name {
@@ -101,6 +110,7 @@ a:visited {
 .vault-header {
   display: flex;
   justify-content: space-between;
+  padding-bottom: 8px;
 }
 .sort-action {
   display: flex;
@@ -120,7 +130,7 @@ a:visited {
   height: 1.5rem;
 }
 .vault-table {
-  width: 400px;
+  max-width: 360px;
   border-collapse: collapse;
 }
 a.upload-btn {
@@ -144,7 +154,7 @@ button.new-folder {
   cursor: pointer;
 }
 .vault-table tr:hover {
-  background-color: #54beff;
+  background-color: var(--color-row-hover);
 }
 .vault-table td {
   padding-top: 0.25rem;
@@ -192,7 +202,7 @@ button.new-folder {
   transition: background-color 200ms ease-in;
 }
 .vault-menu:hover {
-  background-color: #2caeffb9;
+  background-color: var(--color-menu-btn-hover);
 }
 
 form#login,
@@ -229,7 +239,7 @@ label.upload:hover {
   opacity: 0;
 }
 #file-list {
-  min-width: 400px;
+  max-width: 360px;
   background-color: #2caeffb9;
   padding: 4px;
 }
@@ -239,4 +249,29 @@ label.upload:hover {
 }
 .hidden {
   display: none;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+#popover-menu {
+  margin: 0;
+  background-color: #8795fa;
+  border-radius: 6px;
+  border: none;
+  box-shadow: 0 0 6px darkblue;
+}
+#popover-menu ul {
+  margin: 0;
+  padding: 5px 10px;
+}
+#popover-menu button {
+  margin: 5px 0;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+li {
+  list-style: none;
+}
+.delete {
+  background-color: rgb(255, 180, 180);
 }
