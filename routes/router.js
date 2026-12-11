@@ -11,7 +11,7 @@ router.get("/login", controller.loginGet);
 router.get("/signup", controller.signupGet);
 router.get("/upload{/:id}", controller.uploadGet);
 router.get("/file/:id/download", controller.fileDownloadGet);
-// router.get("/file/:id/details", controller.fileDetailsGet);
+router.get("/file/:id/details", controller.fileDetailsGet);
 
 // POST
 router.post("/sign-up", controller.signupPost, controller.loginPost);

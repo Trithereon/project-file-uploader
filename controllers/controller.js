@@ -101,6 +101,19 @@ const fileDownloadGet = [
   },
 ];
 
+const fileDetailsGet = [
+  // TODO: add validation
+  async (req, res, next) => {
+    const id = Number(req.params.id);
+    const userId = req.user.id;
+    const { name, type, size, uploadDate } = await db.getFile({ id, userId });
+    res.render("details", {
+      title: "File details",
+      data: { name, type, size, uploadDate },
+    });
+  },
+];
+
 // ============= POST =============
 
 const signupPost = [
@@ -241,6 +254,7 @@ export default {
   uploadGet,
   logoutGet,
   fileDownloadGet,
+  fileDetailsGet,
   signupPost,
   loginPost,
   uploadPost,

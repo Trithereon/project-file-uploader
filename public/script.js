@@ -22,7 +22,9 @@ const actions = {
     },
     rename: (row) => rename(row),
     share: (row) => console.log("share", row.dataset.id),
-    details: (row) => console.log("details", row.dataset.id),
+    details: (row) => {
+      window.location.href = `/file/${row.dataset.id}/details`;
+    },
     delete: (row) => console.log("delete", row.dataset.id),
   },
   folder: {},

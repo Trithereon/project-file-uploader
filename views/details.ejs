@@ -5,7 +5,27 @@
     <%- include("./partials/header", {title:title}) %>
 
     <main>
-      <div class="details-container"></div>
+      <div class="details-container">
+        <ul>
+          <li>
+            File name:
+            <strong><%= data.name %></strong>
+          </li>
+          <li>
+            MIME type:
+            <strong><%= data.type ? data.type : "Other" %></strong>
+          </li>
+          <li>
+            Size:
+            <strong><%= _formatSize(data.size) %></strong>
+          </li>
+          <li>
+            Upload date:
+            <strong><%= data.uploadDate %></strong>
+          </li>
+        </ul>
+        <a class="homepage" href="/">Go back to homepage</a>
+      </div>
     </main>
 
     <%- include("./partials/footer") %>

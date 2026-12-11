@@ -11,6 +11,7 @@ import { Strategy as LocalStrategy } from "passport-local";
 import bcrypt from "bcryptjs";
 import fa from "./lib/icons.js";
 import methodOverride from "method-override";
+import { _formatSize } from "./utils/helpers.js";
 
 const app = express();
 const __dirname = import.meta.dirname;
@@ -45,6 +46,9 @@ app.use(express.json());
 
 // Expose fontawesome icons to EJS e.g. <%- fa('github', { classes: ['icon'] }) %>
 app.locals.fa = fa;
+
+// Expose size formatting helper function
+app.locals._formatSize = _formatSize;
 
 // This middleware makes currentUser available to the entire app.
 app.use((req, res, next) => {
