@@ -10,6 +10,7 @@ import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import bcrypt from "bcryptjs";
 import fa from "./lib/icons.js";
+import methodOverride from "method-override";
 
 const app = express();
 const __dirname = import.meta.dirname;
@@ -21,6 +22,7 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 const publicPath = path.join(__dirname, "public");
 app.use(express.static(publicPath));
+app.use(methodOverride("_method"));
 app.use(
   session({
     name: "vault.sid",

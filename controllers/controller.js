@@ -96,7 +96,6 @@ const fileDownloadGet = [
     const id = Number(req.params.id);
     const userId = req.user.id;
     const { storageKey, name } = await db.getFile({ id, userId });
-    // Nested destructured assignment. Didn't know you could do that!
     const downloadLink = await supabase.getDownloadLink(storageKey, name);
     res.redirect(downloadLink);
   },
@@ -217,6 +216,21 @@ const newFolderPost = [
   },
 ];
 
+// ========== PATCH ==========
+
+const fileRenamePatch = [
+  // TODO: validate
+  async (req, res, next) => {
+    const uploaderId = req.user.id;
+    const id = Number(req.params.id);
+    const newName = req.body.name;
+    const parentId = Number(req.body.parentId) || null;
+    const redirectUrl = parentId ? `/folder/${parentId}` : "/folder";
+    db.renameFile({ id, uploaderId, newName });
+    res.redirect(redirectUrl);
+  },
+];
+
 // =========== Exports ===========
 
 export default {
@@ -231,4 +245,5 @@ export default {
   loginPost,
   uploadPost,
   newFolderPost,
+  fileRenamePatch,
 };

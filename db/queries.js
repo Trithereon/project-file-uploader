@@ -71,6 +71,13 @@ async function getFile({ id, userId }) {
 
 // ========= UPDATE =========
 
+async function renameFile({ id, uploaderId, newName }) {
+  return prisma.file.update({
+    where: { id, uploaderId },
+    data: { name: newName },
+  });
+}
+
 // ========= DELETE =========
 
 export default {
@@ -84,4 +91,5 @@ export default {
   getUserFolderContents,
   getUserFolder,
   getFile,
+  renameFile,
 };

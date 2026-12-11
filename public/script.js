@@ -17,9 +17,10 @@ let currentRow;
 
 const actions = {
   file: {
-    download: (row) =>
-      (window.location.href = `/file/${row.dataset.id}/download`),
-    rename: (row) => console.log("rename", row.dataset.id),
+    download: (row) => {
+      window.location.href = `/file/${row.dataset.id}/download`;
+    },
+    rename: (row) => rename(row),
     share: (row) => console.log("share", row.dataset.id),
     details: (row) => console.log("details", row.dataset.id),
     delete: (row) => console.log("delete", row.dataset.id),
@@ -64,4 +65,40 @@ function positionMenu(toggleBtn) {
 
   menu.style.top = `${top}px`;
   menu.style.left = `${left}px`;
+}
+
+function rename(row) {
+  // To keep track of currentFolder
+  const parentId = document.querySelector('input[name="parentId"]').value;
+
+  // File
+  if (row.classList.contains("file-row")) {
+    const id = row.dataset.id;
+    const currentName = row.querySelector(".vault-name").textContent;
+    const vaultInfo = row.querySelector(".vault-info");
+    const html = `
+    <form class="vault-name" action="/file/${id}/rename?_method=PATCH" method="POST">
+      <input
+        value=${currentName}
+        type="text"
+        id="fileName"
+        name="name"
+        autocomplete="one-time-code"
+        required
+      />
+      <!-- autocomplete="one-time-code" is a trick to prevent autocompletion -->
+      <input
+        type="hidden"
+        name="parentId"
+        value=${parentId}
+      />
+      <button type="submit">Submit</button>
+    </form>`;
+
+    vaultInfo.innerHTML = html;
+    return;
+  } else if (row.classList.contains("folder-row")) {
+  }
+
+  // Folder
 }

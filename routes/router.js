@@ -19,6 +19,9 @@ router.post("/login", controller.loginPost);
 router.post("/upload", controller.uploadPost);
 router.post("/new-folder", controller.newFolderPost);
 
+// PATCH (update part of a resource)
+router.patch("/file/:id/rename", controller.fileRenamePatch);
+
 // Fallback
 router.all("{*splat}", (req, res) => {
   console.log("404 triggered by:", req.method, req.originalUrl);
