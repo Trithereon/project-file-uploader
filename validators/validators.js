@@ -52,4 +52,21 @@ const validateNewFolder = [
     .withMessage("Folder name must be between 1 and 50 characters long"),
 ];
 
-export { validateSignUp, validateNewFolder };
+const validateFolderGet = [
+  param("id")
+    .optional({ values: "falsy" })
+    .isInt()
+    .withMessage("Folder id must be an integer.")
+    .bail()
+    .toInt()
+    .custom(async (folderId, { req }) => {
+      const userId = req.user.id;
+      // returns null if no valid folder is found
+      const userFolder = await db.getUserFolder({ folderId, userId });
+      if (!userFolder) {
+        throw new Error("Access denied.");
+      }
+    }),
+];
+
+export default { validateSignUp, validateNewFolder, validateFolderGet };

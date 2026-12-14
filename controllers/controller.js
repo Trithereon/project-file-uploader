@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { validationResult, matchedData } from "express-validator";
-import { validateSignUp, validateNewFolder } from "../validators/validators.js";
+import validators from "../validators/validators.js";
 import { ensureAuthenticated } from "../validators/auth.js";
 import passport from "passport";
 import db from "../db/queries.js";
@@ -18,7 +18,15 @@ const indexGet = async (req, res, next) => {
 };
 
 const folderGet = [
+  validators.validateFolderGet,
   async (req, res, next) => {
+    const valErrors = validationResult(req);
+    if (!valErrors.isEmpty()) {
+      const errorMsg = valErrors.array()[0].msg;
+      console.log("Invalid param: ", req.method, req.originalUrl, errorMsg);
+      return res.status(403).send(errorMsg);
+    }
+
     const userId = req.user.id;
     const folderId = Number(req.params.id) || null;
     const currentFolder = folderId
@@ -117,7 +125,7 @@ const fileDetailsGet = [
 // ============= POST =============
 
 const signupPost = [
-  validateSignUp,
+  validators.validateSignUp,
   async (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
@@ -208,7 +216,7 @@ const uploadPost = [
 ];
 
 const newFolderPost = [
-  validateNewFolder,
+  validators.validateNewFolder,
   async (req, res, next) => {
     const userId = req.user.id;
     const parentId = Number(req.body.parentId) || null;
