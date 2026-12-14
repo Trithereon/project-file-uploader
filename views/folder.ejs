@@ -12,7 +12,7 @@
             Name <%- fa('caretUp', { classes: ['icon', 'sort'] })%>
           </div>
           <div class="vault-header-actions">
-            <a class="upload-btn" href="/upload/<%= currentFolder?.id %>">
+            <a class="upload-btn" href="/upload/<%= lastFolderId || '' %>">
               <%- fa('upload', { classes: ['icon', 'folder'] }) %>
             </a>
             <button type="button" class="new-folder" id="newFolderBtn">
@@ -41,7 +41,7 @@
                   <input
                     type="hidden"
                     name="parentId"
-                    value="<%= currentFolder ? currentFolder.id : '' %>"
+                    value="<%= lastFolderId || '' %>"
                   />
                   <button type="submit">Create</button>
                 </form>
@@ -56,7 +56,7 @@
               </td>
               <td class="vault-info" colspan="2">
                 <a
-                  href="/folder/<%= currentFolder?.parentId || '' %>"
+                  href="/folder/<%= currentFolder.parentId || '' %>"
                   title="Up one level"
                   class="vault-name up-one-level"
                 >

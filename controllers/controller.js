@@ -28,6 +28,10 @@ const folderGet = [
     const { errors, newFolderName } = req.session.newFolder || {};
     delete req.session.newFolder;
 
+    // Update lastFolderId locally (res.locals) and globally (req.sesion)
+    res.locals.lastFolderId = folderId;
+    req.session.lastFolderId = folderId;
+
     return res.render("folder", {
       title: "",
       vault: await db.getUserFolderContents({ userId, folderId }),
@@ -66,15 +70,11 @@ const uploadGet = async (req, res, next) => {
   delete req.session.upload;
   const userId = req.user.id;
   const folderId = Number(req.params.id) || null;
-  const currentFolder = folderId
-    ? await db.getUserFolder({ userId, folderId })
-    : null;
 
   return res.render("upload", {
     title: "Upload",
     errors: upload.errors || [],
     data: upload.data || {},
-    currentFolder,
   });
 };
 
@@ -194,7 +194,7 @@ const uploadPost = [
 
     // Store file metadata in database
     const userId = req.user.id;
-    const folderId = Number(req.body.parentId) || null; // TODO: validate this param
+    const folderId = Number(req.session.lastFolderId) || null;
     const redirectUrl = folderId ? `/folder/${folderId}` : "/folder";
     try {
       await db.createFiles({ items, userId, folderId });

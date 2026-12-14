@@ -4,11 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "node --env-file=.env --watch index.js",
+    "dev": "node --watch index.js",
     "dev-docker": "docker compose up -f docker-compose.dev.yaml --build -d",
     "docker": "docker compose up -f docker-compose.yaml --build -d",
-    "pop": "node --env-file=.env ./db/populatedb.js",
-    "debug": "node --env-file=.env --inspect --watch index.js",
+    "debug": "node --inspect --watch index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

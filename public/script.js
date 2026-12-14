@@ -70,7 +70,7 @@ function positionMenu(toggleBtn) {
 }
 
 function rename(row) {
-  // To keep track of currentFolder
+  // To keep track of current folder
   const parentId = document.querySelector('input[name="parentId"]').value;
 
   // File

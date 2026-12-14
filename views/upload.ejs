@@ -23,11 +23,6 @@
             required
             multiple
           />
-          <input
-            type="hidden"
-            name="parentId"
-            value="<%= currentFolder ? currentFolder.id : '' %>"
-          />
           <table id="file-list" hidden>
             <thead>
               <tr>
@@ -42,7 +37,7 @@
 
           <button type="submit">Submit</button>
         </form>
-        <a class="homepage" href="/">Go back to homepage</a>
+        <a href="/folder/<%= lastFolderId || '' %>"> Go back </a>
       </div>
     </main>
 
