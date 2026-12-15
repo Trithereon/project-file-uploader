@@ -66,6 +66,7 @@ const validateFolderGet = [
       if (!userFolder) {
         throw new Error("Access denied.");
       }
+      return true;
     }),
 ];
 

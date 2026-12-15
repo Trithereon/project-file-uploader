@@ -104,7 +104,7 @@ const fileDownloadGet = [
     const id = Number(req.params.id);
     const userId = req.user.id;
     const { storageKey, name } = await db.getFile({ id, userId });
-    const downloadLink = await supabase.getDownloadLink(storageKey, name);
+    const downloadLink = await supabase.getDownloadLink({ storageKey, name });
     res.redirect(downloadLink);
   },
 ];
@@ -118,6 +118,54 @@ const fileDetailsGet = [
     res.render("details", {
       title: "File details",
       data: { name, type, size, uploadDate },
+    });
+  },
+];
+
+const fileShareGet = [
+  // TODO: add validation
+  async (req, res, next) => {
+    const userId = req.user.id;
+    const id = Number(req.params.id);
+    const file = await db.getFile({ id, userId });
+    if (!file) {
+      throw new Error("Access denied or file does not exist.");
+    }
+    res.render("share", {
+      title: "Share",
+      file,
+      shareLink: null,
+      selectedTtl: null,
+    });
+  },
+];
+
+const fileSharePost = [
+  // TODO: add validation
+  async (req, res, next) => {
+    const userId = req.user.id;
+    const id = Number(req.params.id);
+    const ttl = Number(req.body.ttl);
+    const file = await db.getFile({ id, userId });
+    if (!file) {
+      throw new Error("Access denied or file does not exist.");
+    }
+    const { storageKey, name } = file;
+    const shareLink = await supabase.getDownloadLink({ storageKey, name, ttl });
+    const options = {
+      3600: "1 hour",
+      86400: "24 hours",
+      604800: "7 days",
+      1209600: "14 days",
+      2592000: "30 days",
+      31536000: "1 year",
+    };
+    res.render("share", {
+      title: "Share",
+      file,
+      shareLink,
+      selectedTtl: ttl,
+      ttlText: options[ttl],
     });
   },
 ];
@@ -263,9 +311,11 @@ export default {
   logoutGet,
   fileDownloadGet,
   fileDetailsGet,
+  fileShareGet,
   signupPost,
   loginPost,
   uploadPost,
   newFolderPost,
+  fileSharePost,
   fileRenamePatch,
 };

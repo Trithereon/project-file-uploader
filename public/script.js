@@ -17,37 +17,39 @@ let currentRow;
 
 const actions = {
   file: {
-    download: (row) => {
-      window.location.href = `/file/${row.dataset.id}/download`;
-    },
+    download: (row) =>
+      (window.location.href = `/file/${row.dataset.id}/download`),
     rename: (row) => rename(row),
-    share: (row) => console.log("share", row.dataset.id),
-    details: (row) => {
-      window.location.href = `/file/${row.dataset.id}/details`;
-    },
+    share: (row) => (window.location.href = `/file/${row.dataset.id}/share`),
+    details: (row) =>
+      (window.location.href = `/file/${row.dataset.id}/details`),
     delete: (row) => console.log("delete", row.dataset.id),
   },
   folder: {},
 };
 
 // Open popover menu
-list.addEventListener("click", (e) => {
-  const toggleBtn = e.target.closest(".vault-menu.file");
-  if (!toggleBtn) return;
+if (list) {
+  list.addEventListener("click", (e) => {
+    const toggleBtn = e.target.closest(".vault-menu.file");
+    if (!toggleBtn) return;
 
-  currentRow = toggleBtn.closest("tr");
+    currentRow = toggleBtn.closest("tr");
 
-  menu.togglePopover();
-  positionMenu(toggleBtn);
-});
+    menu.togglePopover();
+    positionMenu(toggleBtn);
+  });
+}
 
 // Handle action from popover menu
-menu.addEventListener("click", (e) => {
-  const action = e.target.closest("[data-action]");
-  if (!action) return;
-  actions.file[action.dataset.action](currentRow);
-  menu.togglePopover();
-});
+if (menu) {
+  menu.addEventListener("click", (e) => {
+    const action = e.target.closest("[data-action]");
+    if (!action) return;
+    actions.file[action.dataset.action](currentRow);
+    menu.togglePopover();
+  });
+}
 
 function positionMenu(toggleBtn) {
   const bRect = toggleBtn.getBoundingClientRect();
@@ -103,4 +105,17 @@ function rename(row) {
   }
 
   // Folder
+}
+
+// Copy share link to clipboard onclick
+const copyBtn = document.getElementById("copy-btn");
+if (copyBtn) {
+  const shareLink = copyBtn.querySelector("#share-link");
+  const label = copyBtn.querySelector("label");
+  copyBtn.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    await navigator.clipboard.writeText(shareLink.value);
+    label.textContent = " ✔ Copied link! ";
+    label.style.color = "green";
+  });
 }

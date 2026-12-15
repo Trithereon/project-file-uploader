@@ -12,12 +12,14 @@ router.get("/signup", controller.signupGet);
 router.get("/upload{/:id}", controller.uploadGet);
 router.get("/file/:id/download", controller.fileDownloadGet);
 router.get("/file/:id/details", controller.fileDetailsGet);
+router.get("/file/:id/share", controller.fileShareGet);
 
 // POST
 router.post("/sign-up", controller.signupPost, controller.loginPost);
 router.post("/login", controller.loginPost);
 router.post("/upload", controller.uploadPost);
 router.post("/new-folder", controller.newFolderPost);
+router.post("/file/:id/share", controller.fileSharePost);
 
 // PATCH (update part of a resource)
 router.patch("/file/:id/rename", controller.fileRenamePatch);

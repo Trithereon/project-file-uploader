@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("./partials/head", {title:title}) %>
+  <body>
+    <%- include("./partials/header", {title:title}) %>
+
+    <main>
+      <div class="share-container">
+        <form action="/file/<%= file.id %>/share" method="POST">
+          <label for="ttl">Set expiry date: </label>
+          <select name="ttl" id="ttl">
+            <option value="3600" <%= 3600 === selectedTtl ? 'selected' : '' %>>1 hour</option>
+            <option value="86400" <%= 86400 === selectedTtl ? 'selected' : '' %>>24 hours</option>
+            <option value="604800" <%= 604800 === selectedTtl ? 'selected' : '' %>>7 days</option>
+            <option value="1209600" <%= 1209600 === selectedTtl ? 'selected' : '' %>>14 days</option>
+            <option value="2592000" <%= 2592000 === selectedTtl ? 'selected' : '' %>>30 days</option>
+            <option value="31536000" <%= 31536000 === selectedTtl ? 'selected' : '' %>>1 year</option>
+          </select>
+          <button type="submit">Submit</button>
+        </form>
+        <% if (shareLink) { %>
+        <button type="button" id="copy-btn">
+          <label for="share-link">Click to copy link: </label>
+          <input type="text" readonly value="<%= shareLink %>" name="share-link" id="share-link" />
+        </button>
+        <% } %>
+
+        <a href="/folder/<%= lastFolderId || '' %>">Go back</a>
+      </div>
+    </main>
+
+    <%- include("./partials/footer") %>
+  </body>
+</html>
