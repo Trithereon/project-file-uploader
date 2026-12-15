@@ -11,7 +11,7 @@ import { Strategy as LocalStrategy } from "passport-local";
 import bcrypt from "bcryptjs";
 import fa from "./lib/icons.js";
 import methodOverride from "method-override";
-import { _formatSize } from "./utils/helpers.js";
+import { formatSize } from "./public/utils/helpers.js";
 
 const app = express();
 const __dirname = import.meta.dirname;
@@ -48,7 +48,7 @@ app.use(express.json());
 app.locals.fa = fa;
 
 // Expose size formatting helper function
-app.locals._formatSize = _formatSize;
+app.locals.formatSize = formatSize;
 
 // This middleware makes currentUser available to the entire app.
 app.use((req, res, next) => {

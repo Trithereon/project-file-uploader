@@ -1,4 +1,4 @@
-export function _formatSize(bytes) {
+export function formatSize(bytes) {
   const units = ["B", "KB", "MB"];
   let size = bytes;
   let i = 0; // units[i] = 'B' initially
