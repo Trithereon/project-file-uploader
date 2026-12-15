@@ -24,6 +24,23 @@
           <tbody>
             <%- include("./partials/validationErrors", {errors: errors, table: true})%>
 
+            <!-- ===== FOLDERS ===== -->
+            <% if (currentFolder) { %>
+            <tr>
+              <td class="vault-icon">
+                <%- fa('folder', { classes: ['icon', 'folder'] }) %>
+              </td>
+              <td class="vault-info" colspan="2">
+                <a
+                  href="/folder/<%= currentFolder.parentId || '' %>"
+                  title="Up one level"
+                  class="vault-name up-one-level"
+                  >..</a
+                >
+              </td>
+              <td></td>
+            </tr>
+            <% } %>
             <tr id="newFolderRow" class="<%= hideNewFolder ? 'hidden' : '' %>">
               <td class="vault-icon">
                 <%- fa('folder', { classes: ['icon', 'folder'] }) %>
@@ -47,25 +64,6 @@
                 </form>
               </td>
             </tr>
-
-            <!-- ===== FOLDERS ===== -->
-            <% if (currentFolder) { %>
-            <tr>
-              <td class="vault-icon">
-                <%- fa('folder', { classes: ['icon', 'folder'] }) %>
-              </td>
-              <td class="vault-info" colspan="2">
-                <a
-                  href="/folder/<%= currentFolder.parentId || '' %>"
-                  title="Up one level"
-                  class="vault-name up-one-level"
-                >
-                  ..
-                </a>
-              </td>
-              <td></td>
-            </tr>
-            <% } %>
             <% locals.vault?.folders.map((folder) => { %>
             <tr class="folder-row" data-id="<%= folder.id %>">
               <td class="vault-icon">
@@ -76,9 +74,8 @@
                   href="/folder/<%= folder.id %>"
                   title="<%= folder.name %>"
                   class="vault-name"
+                  ><%= folder.name %></a
                 >
-                  <%= folder.name %>
-                </a>
               </td>
               <td class="vault-action">
                 <button class="vault-menu folder">
@@ -95,9 +92,9 @@
                 <%- fa('file', { classes: ['icon', 'file'] }) %>
               </td>
               <td class="vault-info" colspan="2">
-                <span title="<%= file.name %>" class="vault-name">
-                  <%= file.name %>
-                </span>
+                <span title="<%= file.name %>" class="vault-name"
+                  ><%= file.name %></span
+                >
                 <small title="<%= file.uploadDate %>" class="vault-date">
                   <%= file.uploadDate.toString().slice(0, -36) %>
                 </small>

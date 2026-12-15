@@ -104,7 +104,10 @@ const fileDownloadGet = [
     const id = Number(req.params.id);
     const userId = req.user.id;
     const { storageKey, name } = await db.getFile({ id, userId });
-    const downloadLink = await supabase.getDownloadLink({ storageKey, name });
+    const downloadLink = await supabase.getDownloadLink({
+      storageKey,
+      filename: name,
+    });
     res.redirect(downloadLink);
   },
 ];
@@ -151,7 +154,11 @@ const fileSharePost = [
       throw new Error("Access denied or file does not exist.");
     }
     const { storageKey, name } = file;
-    const shareLink = await supabase.getDownloadLink({ storageKey, name, ttl });
+    const shareLink = await supabase.getDownloadLink({
+      storageKey,
+      filename: name,
+      ttl,
+    });
     const options = {
       3600: "1 hour",
       86400: "24 hours",

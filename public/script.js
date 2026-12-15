@@ -77,13 +77,15 @@ function rename(row) {
 
   // File
   if (row.classList.contains("file-row")) {
+    const vaultName = row.querySelector(".vault-name");
+    if (vaultName.tagName === "FORM") return; // if user clicks rename twice, do nothing.
     const id = row.dataset.id;
-    const currentName = row.querySelector(".vault-name").textContent;
+    const currentName = vaultName.textContent;
     const vaultInfo = row.querySelector(".vault-info");
     const html = `
     <form class="vault-name" action="/file/${id}/rename?_method=PATCH" method="POST">
       <input
-        value=${currentName}
+        value="${currentName}"
         type="text"
         id="fileName"
         name="name"
