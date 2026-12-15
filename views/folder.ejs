@@ -8,9 +8,15 @@
       <%- include("./partials/headerActions") %>
       <div class="vault-container">
         <div class="vault-header">
-          <div class="sort-action">
-            Name <%- fa('caretUp', { classes: ['icon', 'sort'] })%>
-          </div>
+          <button
+            class="sort-action"
+            id="sort-btn"
+            data-alt-icon="<%= fa('caretDown', { classes: ['icon', 'sort'] }) %>"
+          >
+            Name
+            <%- fa('caretUp', { classes: ['icon', 'sort', 'asc'] })%>
+            <%- fa('caretDown', { classes: ['icon', 'sort', 'hidden', 'desc'] }) %>
+          </button>
           <div class="vault-header-actions">
             <a class="upload-btn" href="/upload/<%= lastFolderId || '' %>">
               <%- fa('upload', { classes: ['icon', 'folder'] }) %>
@@ -26,7 +32,7 @@
 
             <!-- ===== FOLDERS ===== -->
             <% if (currentFolder) { %>
-            <tr>
+            <tr class="up-one-level">
               <td class="vault-icon">
                 <%- fa('folder', { classes: ['icon', 'folder'] }) %>
               </td>

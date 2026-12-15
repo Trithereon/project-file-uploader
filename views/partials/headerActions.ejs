@@ -4,10 +4,10 @@
   <p class="welcome">
     Logged in as: <strong><%= currentUser.username %></strong>
   </p>
-  <a href="/folder">My vault</a>
-  <a href="/logout">Log out</a>
+  <a href="/folder" class="header-action">My vault</a>
+  <a href="/logout" class="header-action">Log out</a>
   <% } else { %>
-  <a href="/login">Log in</a>
-  <a href="/signup">Sign up</a>
+  <a href="/login" class="header-action">Log in</a>
+  <a href="/signup" class="header-action">Sign up</a>
   <% } %>
 </div>

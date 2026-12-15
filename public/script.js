@@ -121,3 +121,33 @@ if (copyBtn) {
     label.style.color = "green";
   });
 }
+
+// Sort folders and files
+const sortBtn = document.getElementById("sort-btn");
+let sortOrder = "asc";
+sortBtn.addEventListener("click", () => {
+  // Visual detail: icon toggles between caretUp (asc) and caretDown (desc)
+  sortBtn.querySelectorAll(".icon").forEach((icon) => {
+    icon.classList.toggle("hidden");
+  });
+
+  // Toggle order
+  sortOrder = sortOrder === "asc" ? "desc" : "asc";
+
+  // Build a sortable array from NodeLists
+  const folders = [...document.querySelectorAll(".folder-row")];
+  const files = [...document.querySelectorAll(".file-row")];
+
+  // Sort
+  if (sortOrder === "asc") {
+    folders.sort((a, b) => a.textContent.localeCompare(b.textContent));
+    files.sort((a, b) => a.textContent.localeCompare(b.textContent));
+  } else if (sortOrder === "desc") {
+    folders.sort((a, b) => b.textContent.localeCompare(a.textContent));
+    files.sort((a, b) => b.textContent.localeCompare(a.textContent));
+  }
+
+  // Appending elements that are already in the DOM just moves them
+  const tbody = document.getElementById("vault-table").querySelector("tbody");
+  tbody.append(...folders, ...files);
+});

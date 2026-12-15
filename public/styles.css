@@ -42,6 +42,9 @@ body {
   align-items: center;
   gap: 16px;
 }
+.header-action {
+  text-wrap: nowrap;
+}
 
 .upload-container {
   display: flex;
@@ -116,6 +119,12 @@ a:visited {
   display: flex;
   align-items: center;
   gap: 6px;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 1rem;
 }
 .icon.sort {
   width: 0.8rem;
@@ -248,7 +257,7 @@ label.upload:hover {
   padding-bottom: 8px;
 }
 .hidden {
-  display: none;
+  display: none !important;
 }
 button {
   -webkit-tap-highlight-color: transparent;

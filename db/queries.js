@@ -51,9 +51,11 @@ async function getUserFolderContents({ userId, folderId }) {
   const [folders, files] = await Promise.all([
     prisma.folder.findMany({
       where: { uploaderId: userId, parentId: folderId },
+      orderBy: { name: "asc" },
     }),
     prisma.file.findMany({
       where: { uploaderId: userId, folderId },
+      orderBy: { name: "asc" },
     }),
   ]);
   return { folders, files };

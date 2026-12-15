@@ -12,6 +12,10 @@ import { randomUUID } from "node:crypto";
 // =========== GET ===========
 
 const indexGet = async (req, res, next) => {
+  // if user logged in, redirect to top folder
+  if (req.user) {
+    return res.redirect("/folder");
+  }
   return res.render("index", {
     title: "",
   });
