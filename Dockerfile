@@ -7,6 +7,8 @@ RUN npm ci --omit=dev
 
 COPY . .
 
+RUN npx prisma generate
+
 USER node
 EXPOSE 51114
-CMD ["node", "index.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && exec node index.js"]
