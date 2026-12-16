@@ -86,7 +86,6 @@ const uploadGet = async (req, res, next) => {
   return res.render("upload", {
     title: "Upload",
     errors: upload.errors || [],
-    data: upload.data || {},
   });
 };
 
@@ -147,6 +146,8 @@ const fileShareGet = [
   },
 ];
 
+// ============= POST =============
+
 const fileSharePost = [
   // TODO: add validation
   async (req, res, next) => {
@@ -180,8 +181,6 @@ const fileSharePost = [
     });
   },
 ];
-
-// ============= POST =============
 
 const signupPost = [
   validators.validateSignUp,
@@ -225,17 +224,32 @@ const loginPost = passport.authenticate("local", {
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 50 * 1000 * 1000 }, // 50MB
+  // Hard limits to avoid abuse/ddos, but more lower limits are in validators.js
+  // Upload requests get loaded into the server's RAM, but this shortcircuits it once 100MB are loaded.
+  limits: {
+    fileSize: 100 * 1000 * 1000, // 100MB
+    files: 20,
+  },
 });
 
 const uploadPost = [
-  // TODO: add file input validation
-  upload.array("file-upload", 10), // file-upload is the input name, 10=maxcount of files to upload
+  upload.array("file-upload"), // file-upload is the html input name
+  validators.validateFileUpload,
   async (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      console.log("Invalid file upload: ", req.method, req.originalUrl);
+      // Use req.session to save/access state
+      req.session.upload = {
+        errors: errors.array(),
+      };
+      return res.redirect("/upload");
+    }
+
     // Generate storageKey for each file, to avoid invalid characters in supabase
     const items = req.files.map((file) => ({
       file: file,
-      storageKey: `${randomUUID()}${path.extname(file.originalname)}`,
+      storageKey: randomUUID(),
     }));
 
     // Upload to supabase
@@ -254,7 +268,7 @@ const uploadPost = [
 
     // Errors returned by supabase trigger a roll-back of the uploads
     if (results.some((result) => result.error)) {
-      supabase.removeFiles(storageKeys);
+      await supabase.removeFiles(storageKeys);
       return res.status(502).send("Storage upload failed");
       // TODO: consider a cleaner return, like an alert or an error page with details
     }
@@ -268,7 +282,7 @@ const uploadPost = [
       return res.redirect(redirectUrl);
       // TODO: show upload success message before redirecting
     } catch (err) {
-      supabase.removeFiles(storageKeys);
+      await supabase.removeFiles(storageKeys);
       throw err;
     }
   },
@@ -330,7 +344,9 @@ const fileDelete = [
   async (req, res, next) => {
     const uploaderId = req.user.id;
     const id = Number(req.params.id);
+    // Delete metadata from db
     const { storageKey } = await db.deleteFile({ id, uploaderId });
+    // Delete data from supabase
     await supabase.removeFiles(storageKey);
     res.sendStatus(204);
   },

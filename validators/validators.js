@@ -1,5 +1,6 @@
 import { param, body } from "express-validator";
 import db from "../db/queries.js";
+import sanitizeFilename from "sanitize-filename";
 
 const validateSignUp = [
   body("username")
@@ -70,4 +71,40 @@ const validateFolderGet = [
     }),
 ];
 
-export default { validateSignUp, validateNewFolder, validateFolderGet };
+const validateFileUpload = [
+  // body needs a dummy field name to run .custom()
+  body("files")
+    .custom((_, { req }) => {
+      // Prevent empty
+      if (!req.files || req.files.length === 0) {
+        throw new Error("Please upload a file.");
+      }
+      // Limit # files
+      if (req.files.length > 10) {
+        throw new Error(
+          "Upload blocked: Please upload fewer than 10 files at a time.",
+        );
+      }
+      // Limit size
+      const sizeLimit = 50 * 1000 * 1000; // 50MB
+      req.files.forEach((file) => {
+        if (file.size > sizeLimit) {
+          throw new Error("Upload blocked: File size must be under 50MB.");
+        }
+      });
+      return true;
+    })
+    .customSanitizer((_, { req }) => {
+      // Sanitize filename
+      req.files = req.files.map((file) => ({
+        ...file,
+        originalname: sanitizeFilename(file.originalname),
+      }));
+    }),
+];
+export default {
+  validateSignUp,
+  validateNewFolder,
+  validateFolderGet,
+  validateFileUpload,
+};

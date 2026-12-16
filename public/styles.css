@@ -22,6 +22,7 @@
   --color-turquoise: #87faed;
   --color-row-hover: #54beff;
   --color-menu-btn-hover: var(--color-purple);
+  --color-error: #d71313;
 }
 
 body {
@@ -296,4 +297,8 @@ li {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+.error {
+  color: var(--color-error);
+  font-weight: bold;
 }
