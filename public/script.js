@@ -124,7 +124,7 @@ function rename(row) {
   const html = `
     <form class="vault-name" action="/${type}/${id}/rename?_method=PATCH" method="POST">
       <input
-        value="${currentName}"
+        value=""
         type="text"
         id="${type}Name"
         name="name"
@@ -141,6 +141,7 @@ function rename(row) {
     </form>`;
 
   vaultInfo.innerHTML = html;
+  vaultInfo.querySelector(`#${type}Name`).value = currentName;
   return;
 }
 
