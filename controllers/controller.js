@@ -306,8 +306,45 @@ const fileRenamePatch = [
     const newName = req.body.name;
     const parentId = Number(req.body.parentId) || null;
     const redirectUrl = parentId ? `/folder/${parentId}` : "/folder";
-    db.renameFile({ id, uploaderId, newName });
+    await db.renameFile({ id, uploaderId, newName });
     res.redirect(redirectUrl);
+  },
+];
+const folderRenamePatch = [
+  // TODO: validate
+  async (req, res, next) => {
+    const uploaderId = req.user.id;
+    const id = Number(req.params.id);
+    const newName = req.body.name;
+    const parentId = Number(req.body.parentId) || null;
+    const redirectUrl = parentId ? `/folder/${parentId}` : "/folder";
+    await db.renameFolder({ id, uploaderId, newName });
+    res.redirect(redirectUrl);
+  },
+];
+
+// ========= DELETE =========
+
+const fileDelete = [
+  // TODO: validate
+  async (req, res, next) => {
+    const uploaderId = req.user.id;
+    const id = Number(req.params.id);
+    const { storageKey } = await db.deleteFile({ id, uploaderId });
+    await supabase.removeFiles(storageKey);
+    res.sendStatus(204);
+  },
+];
+const folderDelete = [
+  // TODO: validate
+  async (req, res, next) => {
+    const uploaderId = req.user.id;
+    const id = Number(req.params.id);
+    // Delete metadata from db
+    const storageKeys = await db.deleteFolder({ id, uploaderId });
+    // Delete data from supabase
+    await supabase.removeFiles(storageKeys);
+    res.sendStatus(204);
   },
 ];
 
@@ -329,4 +366,7 @@ export default {
   newFolderPost,
   fileSharePost,
   fileRenamePatch,
+  folderRenamePatch,
+  fileDelete,
+  folderDelete,
 };

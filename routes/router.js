@@ -23,6 +23,11 @@ router.post("/file/:id/share", controller.fileSharePost);
 
 // PATCH (update part of a resource)
 router.patch("/file/:id/rename", controller.fileRenamePatch);
+router.patch("/folder/:id/rename", controller.folderRenamePatch);
+
+// DELETE
+router.delete("/file/:id/delete", controller.fileDelete);
+router.delete("/folder/:id/delete", controller.folderDelete);
 
 // Fallback
 router.all("{*splat}", (req, res) => {

@@ -11,7 +11,8 @@ if (newFolderBtn && newFolderRow) {
 
 // === Popover menu ===
 const list = document.getElementById("vault-table");
-const menu = document.getElementById("popover-menu");
+const fileMenu = document.getElementById("popover-file-menu");
+const folderMenu = document.getElementById("popover-folder-menu");
 
 let currentRow;
 
@@ -23,37 +24,65 @@ const actions = {
     share: (row) => (window.location.href = `/file/${row.dataset.id}/share`),
     details: (row) =>
       (window.location.href = `/file/${row.dataset.id}/details`),
-    delete: (row) => console.log("delete", row.dataset.id),
+    delete: async (row) => {
+      await del(row);
+      window.location.reload();
+    },
   },
-  folder: {},
+  folder: {
+    rename: (row) => rename(row),
+    delete: async (row) => {
+      await del(row);
+      window.location.reload();
+    },
+  },
 };
 
 // Open popover menu
 if (list) {
   list.addEventListener("click", (e) => {
-    const toggleBtn = e.target.closest(".vault-menu.file");
+    const toggleBtn = e.target.closest(".vault-menu");
     if (!toggleBtn) return;
 
     currentRow = toggleBtn.closest("tr");
-
-    menu.togglePopover();
-    positionMenu(toggleBtn);
+    let type;
+    if (currentRow.classList.contains("file-row")) {
+      type = "file";
+      fileMenu.togglePopover();
+    } else if (currentRow.classList.contains("folder-row")) {
+      type = "folder";
+      folderMenu.togglePopover();
+    }
+    positionMenu(toggleBtn, type);
   });
 }
 
 // Handle action from popover menu
-if (menu) {
-  menu.addEventListener("click", (e) => {
+if (fileMenu) {
+  fileMenu.addEventListener("click", async (e) => {
     const action = e.target.closest("[data-action]");
     if (!action) return;
     actions.file[action.dataset.action](currentRow);
-    menu.togglePopover();
+    fileMenu.togglePopover();
+  });
+}
+if (folderMenu) {
+  folderMenu.addEventListener("click", async (e) => {
+    const action = e.target.closest("[data-action]");
+    if (!action) return;
+    actions.folder[action.dataset.action](currentRow);
+    folderMenu.togglePopover();
   });
 }
 
-function positionMenu(toggleBtn) {
+function positionMenu(toggleBtn, type) {
   const bRect = toggleBtn.getBoundingClientRect();
-  const mRect = menu.getBoundingClientRect();
+  let mRect;
+  if (type === "file") {
+    mRect = fileMenu.getBoundingClientRect();
+  } else if (type === "folder") {
+    mRect = folderMenu.getBoundingClientRect();
+  }
   const gap = bRect.height / 2;
 
   // Below the button (default)
@@ -67,27 +96,37 @@ function positionMenu(toggleBtn) {
     top = bRect.top - mRect.height + gap;
   }
 
-  menu.style.top = `${top}px`;
-  menu.style.left = `${left}px`;
+  if (type === "file") {
+    fileMenu.style.top = `${top}px`;
+    fileMenu.style.left = `${left}px`;
+  } else if (type === "folder") {
+    folderMenu.style.top = `${top}px`;
+    folderMenu.style.left = `${left}px`;
+  }
 }
 
 function rename(row) {
   // To keep track of current folder
   const parentId = document.querySelector('input[name="parentId"]').value;
 
-  // File
+  let type;
   if (row.classList.contains("file-row")) {
-    const vaultName = row.querySelector(".vault-name");
-    if (vaultName.tagName === "FORM") return; // if user clicks rename twice, do nothing.
-    const id = row.dataset.id;
-    const currentName = vaultName.textContent;
-    const vaultInfo = row.querySelector(".vault-info");
-    const html = `
-    <form class="vault-name" action="/file/${id}/rename?_method=PATCH" method="POST">
+    type = "file";
+  } else if (row.classList.contains("folder-row")) {
+    type = "folder";
+  }
+
+  const vaultName = row.querySelector(".vault-name");
+  if (vaultName.tagName === "FORM") return; // if user clicks rename twice, do nothing.
+  const id = row.dataset.id;
+  const currentName = vaultName.textContent;
+  const vaultInfo = row.querySelector(".vault-info");
+  const html = `
+    <form class="vault-name" action="/${type}/${id}/rename?_method=PATCH" method="POST">
       <input
         value="${currentName}"
         type="text"
-        id="fileName"
+        id="${type}Name"
         name="name"
         autocomplete="one-time-code"
         required
@@ -101,15 +140,27 @@ function rename(row) {
       <button type="submit">Submit</button>
     </form>`;
 
-    vaultInfo.innerHTML = html;
-    return;
-  } else if (row.classList.contains("folder-row")) {
-  }
-
-  // Folder
+  vaultInfo.innerHTML = html;
+  return;
 }
 
-// Copy share link to clipboard onclick
+async function del(row) {
+  let type;
+  if (row.classList.contains("file-row")) {
+    type = "file";
+  } else if (row.classList.contains("folder-row")) {
+    type = "folder";
+  }
+  const response = await fetch(`/${type}/${row.dataset.id}/delete`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+}
+
+// Copy share link to clipboard on click
 const copyBtn = document.getElementById("copy-btn");
 if (copyBtn) {
   const shareLink = copyBtn.querySelector("#share-link");
@@ -125,29 +176,31 @@ if (copyBtn) {
 // Sort folders and files
 const sortBtn = document.getElementById("sort-btn");
 let sortOrder = "asc";
-sortBtn.addEventListener("click", () => {
-  // Visual detail: icon toggles between caretUp (asc) and caretDown (desc)
-  sortBtn.querySelectorAll(".icon").forEach((icon) => {
-    icon.classList.toggle("hidden");
+if (sortBtn) {
+  sortBtn.addEventListener("click", () => {
+    // Visual detail: icon toggles between caretUp (asc) and caretDown (desc)
+    sortBtn.querySelectorAll(".icon").forEach((icon) => {
+      icon.classList.toggle("hidden");
+    });
+
+    // Toggle order
+    sortOrder = sortOrder === "asc" ? "desc" : "asc";
+
+    // Build a sortable array from NodeLists
+    const folders = [...document.querySelectorAll(".folder-row")];
+    const files = [...document.querySelectorAll(".file-row")];
+
+    // Sort
+    if (sortOrder === "asc") {
+      folders.sort((a, b) => a.textContent.localeCompare(b.textContent));
+      files.sort((a, b) => a.textContent.localeCompare(b.textContent));
+    } else if (sortOrder === "desc") {
+      folders.sort((a, b) => b.textContent.localeCompare(a.textContent));
+      files.sort((a, b) => b.textContent.localeCompare(a.textContent));
+    }
+
+    // Appending elements that are already in the DOM just moves them
+    const tbody = document.getElementById("vault-table").querySelector("tbody");
+    tbody.append(...folders, ...files);
   });
-
-  // Toggle order
-  sortOrder = sortOrder === "asc" ? "desc" : "asc";
-
-  // Build a sortable array from NodeLists
-  const folders = [...document.querySelectorAll(".folder-row")];
-  const files = [...document.querySelectorAll(".file-row")];
-
-  // Sort
-  if (sortOrder === "asc") {
-    folders.sort((a, b) => a.textContent.localeCompare(b.textContent));
-    files.sort((a, b) => a.textContent.localeCompare(b.textContent));
-  } else if (sortOrder === "desc") {
-    folders.sort((a, b) => b.textContent.localeCompare(a.textContent));
-    files.sort((a, b) => b.textContent.localeCompare(a.textContent));
-  }
-
-  // Appending elements that are already in the DOM just moves them
-  const tbody = document.getElementById("vault-table").querySelector("tbody");
-  tbody.append(...folders, ...files);
-});
+}

@@ -79,8 +79,44 @@ async function renameFile({ id, uploaderId, newName }) {
     data: { name: newName },
   });
 }
+async function renameFolder({ id, uploaderId, newName }) {
+  return prisma.folder.update({
+    where: { id, uploaderId },
+    data: { name: newName },
+  });
+}
 
 // ========= DELETE =========
+
+async function deleteFile({ id, uploaderId }) {
+  return prisma.file.delete({ where: { id, uploaderId } });
+}
+async function deleteFolder({ id, uploaderId }) {
+  // Walk down the tree to list every descendant folder id
+  const folderIds = [id];
+  let currentLevel = [id];
+  while (currentLevel.length > 0) {
+    const children = await prisma.folder.findMany({
+      where: { parentId: { in: currentLevel }, uploaderId },
+      select: { id: true },
+    });
+    // note: children can't be null because findMany always returns an array
+    currentLevel = children.map((folder) => folder.id);
+    folderIds.push(...currentLevel);
+  }
+
+  // Get the storage keys of every file in those folders
+  const files = await prisma.file.findMany({
+    where: { folderId: { in: folderIds }, uploaderId },
+    select: { storageKey: true },
+  });
+
+  // Delete folders
+  await prisma.folder.delete({ where: { id, uploaderId } });
+
+  // Return array of storage keys, to feed into supabase file deletion
+  return files.map((file) => file.storageKey);
+}
 
 export default {
   createUser,
@@ -94,4 +130,7 @@ export default {
   getUserFolder,
   getFile,
   renameFile,
+  renameFolder,
+  deleteFile,
+  deleteFolder,
 };

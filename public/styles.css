@@ -262,18 +262,21 @@ label.upload:hover {
 button {
   -webkit-tap-highlight-color: transparent;
 }
-#popover-menu {
+#popover-file-menu,
+#popover-folder-menu {
   margin: 0;
   background-color: #8795fa;
   border-radius: 6px;
   border: none;
   box-shadow: 0 0 6px darkblue;
 }
-#popover-menu ul {
+#popover-file-menu ul,
+#popover-folder-menu ul {
   margin: 0;
   padding: 5px 10px;
 }
-#popover-menu button {
+#popover-file-menu button,
+#popover-folder-menu button {
   margin: 5px 0;
   padding-top: 4px;
   padding-bottom: 4px;
