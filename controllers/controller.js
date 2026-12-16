@@ -24,6 +24,7 @@ const indexGet = async (req, res, next) => {
 const folderGet = [
   validators.validateFolderGet,
   async (req, res, next) => {
+    console.log(req.session.errors);
     const valErrors = validationResult(req);
     if (!valErrors.isEmpty()) {
       const errorMsg = valErrors.array()[0].msg;
@@ -37,8 +38,10 @@ const folderGet = [
       ? await db.getUserFolder({ userId, folderId })
       : null;
 
-    const { errors, newFolderName } = req.session.newFolder || {};
+    const { newFolderName } = req.session.newFolder || {};
     delete req.session.newFolder;
+    const pageErrors = req.session.errors || {};
+    delete req.session.errors;
 
     // Update lastFolderId locally (res.locals) and globally (req.sesion)
     res.locals.lastFolderId = folderId;
@@ -48,8 +51,12 @@ const folderGet = [
       title: "",
       vault: await db.getUserFolderContents({ userId, folderId }),
       currentFolder,
-      hideNewFolder: !(errors && errors.length), // no errors, hide.
-      errors,
+      hideNewFolder: !(
+        pageErrors &&
+        pageErrors.length &&
+        typeof newFolderName === "string"
+      ), // no errors -> hide.
+      errors: pageErrors || {},
       newFolderName,
     });
   },
@@ -298,10 +305,10 @@ const newFolderPost = [
     if (!errors.isEmpty()) {
       console.log("Invalid input body: ", req.method, req.originalUrl);
       req.session.newFolder = {
-        errors: errors.array(),
         newFolderName: req.body.name,
       };
-      return res.redirect(redirectUrl);
+      req.session.errors = errors.array();
+      return req.session.save(() => res.redirect(redirectUrl));
     }
     const { name } = matchedData(req);
     await db.createFolder({ name, userId, parentId });
@@ -313,27 +320,41 @@ const newFolderPost = [
 // ========== PATCH ==========
 
 const fileRenamePatch = [
-  // TODO: validate
+  validators.validateRename,
   async (req, res, next) => {
+    const folderId = Number(req.session.lastFolderId) || null;
+    const redirectUrl = folderId ? `/folder/${folderId}` : "/folder";
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      req.session.errors = errors.array();
+      console.log("Invalid input body: ", req.method, req.originalUrl);
+      // Need to explicitly save session to ensure it finishes before redirect
+      return req.session.save(() => res.redirect(redirectUrl));
+    }
     const uploaderId = req.user.id;
     const id = Number(req.params.id);
-    const newName = req.body.name;
-    const parentId = Number(req.body.parentId) || null;
-    const redirectUrl = parentId ? `/folder/${parentId}` : "/folder";
+    const newName = matchedData(req).name;
     await db.renameFile({ id, uploaderId, newName });
-    res.redirect(redirectUrl);
+    return res.redirect(redirectUrl);
   },
 ];
 const folderRenamePatch = [
-  // TODO: validate
+  validators.validateRename,
   async (req, res, next) => {
+    const folderId = Number(req.session.lastFolderId) || null;
+    const redirectUrl = folderId ? `/folder/${folderId}` : "/folder";
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      req.session.errors = errors.array();
+      console.log("Invalid input body: ", req.method, req.originalUrl);
+      // Need to explicitly save session to ensure it finishes before redirect
+      return req.session.save(() => res.redirect(redirectUrl));
+    }
     const uploaderId = req.user.id;
     const id = Number(req.params.id);
-    const newName = req.body.name;
-    const parentId = Number(req.body.parentId) || null;
-    const redirectUrl = parentId ? `/folder/${parentId}` : "/folder";
+    const newName = matchedData(req).name;
     await db.renameFolder({ id, uploaderId, newName });
-    res.redirect(redirectUrl);
+    return res.redirect(redirectUrl);
   },
 ];
 

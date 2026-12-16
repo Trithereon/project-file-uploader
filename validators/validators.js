@@ -102,9 +102,23 @@ const validateFileUpload = [
       }));
     }),
 ];
+
+const validateRename = [
+  body("name")
+    .trim()
+    .isString()
+    .withMessage("Name must be a string.")
+    .isLength({ min: 1, max: 100 })
+    .withMessage("Name must be between 1 and 100 characters long.")
+    .customSanitizer((name) => {
+      return sanitizeFilename(name);
+    }),
+];
+
 export default {
   validateSignUp,
   validateNewFolder,
   validateFolderGet,
   validateFileUpload,
+  validateRename,
 };
