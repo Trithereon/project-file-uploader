@@ -24,7 +24,6 @@ const indexGet = async (req, res, next) => {
 const folderGet = [
   validators.validateFolderGet,
   async (req, res, next) => {
-    console.log(req.session.errors);
     const valErrors = validationResult(req);
     if (!valErrors.isEmpty()) {
       const errorMsg = valErrors.array()[0].msg;
