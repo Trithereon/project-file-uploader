@@ -48,7 +48,7 @@ const folderGet = [
     req.session.lastFolderId = folderId;
 
     return res.render("folder", {
-      title: "",
+      title: currentFolder ? currentFolder.name : "",
       vault: await db.getUserFolderContents({ userId, folderId }),
       currentFolder,
       hideNewFolder: !(
